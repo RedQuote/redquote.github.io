@@ -9,9 +9,20 @@
   <meta name="theme-color" content="#F8F1E3" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#15110E" media="(prefers-color-scheme: dark)">
   <link rel="stylesheet" href="../styles.css">
-  <link rel="alternate" hreflang="zh-Hans" href="../privacy.html">
-  <link rel="alternate" hreflang="en" href="privacy.html">
-  <link rel="alternate" hreflang="x-default" href="../privacy.html">
+  <link rel="canonical" href="https://redquote.github.io/en/privacy.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="红宝书 RedQuote">
+  <meta property="og:title" content="Privacy Policy · RedQuote (红宝书)">
+  <meta property="og:description" content="RedQuote (红宝书) Privacy Policy (Version 2.0, effective 2026-12-17): local data, optional iCloud sync, Apple StoreKit purchases, permissions, no tracking, and how to get in touch.">
+  <meta property="og:url" content="https://redquote.github.io/en/privacy.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Privacy Policy · RedQuote (红宝书)">
+  <meta name="twitter:description" content="RedQuote (红宝书) Privacy Policy (Version 2.0, effective 2026-12-17): local data, optional iCloud sync, Apple StoreKit purchases, permissions, no tracking, and how to get in touch.">
+  <link rel="alternate" hreflang="zh-Hans" href="https://redquote.github.io/privacy.html">
+  <link rel="alternate" hreflang="en" href="https://redquote.github.io/en/privacy.html">
+  <link rel="alternate" hreflang="x-default" href="https://redquote.github.io/privacy.html">
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -95,8 +106,9 @@
           <h2 class="summary-title">At a glance</h2>
           <ul class="summary-list">
             <li>The developer does not operate servers and does not collect, receive, or access your personal data through the App. There is no RedQuote account.</li>
-            <li>Reading data is stored locally on your device by default. iCloud sync is entirely optional and is processed by Apple iCloud.</li>
+            <li>Reading data is stored locally on your device by default. iCloud sync is entirely optional, processed by Apple iCloud, and only enabled after you agree to the privacy notice.</li>
             <li>Purchases are processed by Apple StoreKit. Purchased draw balances and the transaction ledger are stored only on your device.</li>
+            <li>On first launch the App shows an offline bilingual privacy notice. Before you agree, it does not load user state, record reading activity, schedule reminders, show quote text in the widget, or enable iCloud sync.</li>
             <li>No ads, no analytics, no third-party SDKs, and no tracking.</li>
           </ul>
         </div>
@@ -104,6 +116,7 @@
         <section class="policy-section" id="scope">
           <h2><span class="section-num" aria-hidden="true">01</span>Scope and contact</h2>
           <p>This Privacy Policy (Version 2.0, effective 2026-12-17) applies to the iPhone and iPad app RedQuote (<span lang="zh-Hans">红宝书</span>) ("the App"). It explains how information is handled on your device, when you choose to use iCloud sync, and when you make a purchase through Apple StoreKit.</p>
+          <p>On first launch, the App shows an offline bilingual privacy notice. Only after you agree to the current version does the App load local state, record reading history, schedule local reminders, show quote text in the widget, and enable iCloud sync. If you choose not to agree, the App stays on the notice screen without recording those activities, and you can review and agree at any time. If the privacy notice changes materially, the App asks for your agreement again.</p>
           <p>The developer does not operate servers and does not collect, receive, or access your personal data through the App. The App has no RedQuote account system. Apple's handling of iCloud and StoreKit is governed by Apple's own privacy policy; the developer cannot access the iCloud content or payment details in your Apple account. If you have questions about this policy, please contact the developer through GitHub Issues as described in Section 12.</p>
         </section>
 
@@ -116,15 +129,18 @@
             <li>First-launch and full-set flags (including the full-set completion date, ceremony-shown and album-hint flags);</li>
             <li>Same-day free draw usage;</li>
             <li>Preferences: text size, card font, appearance, and reminder time;</li>
+            <li>Privacy consent version (only the policy version you agreed to, stored in the local container shared with the widget);</li>
+            <li>Other local state: the last drawn quote identifier, widget prompt and widget-added flags, sync clocks, and the device snapshot identifier;</li>
             <li>Purchase-related data: purchased draw balance, transaction identifiers, and the transaction ledger (stored only on this device; see Section 4);</li>
-            <li>System-managed local state: notification permission, the reminder switch, Motion &amp; Fitness and Photos permission status, the local reminder queue, and widget state.</li>
+            <li>Locally stored switches, permissions, and system state: notification permission, the reminder switch, Motion &amp; Fitness and Photos permission status, the local reminder queue, and widget state.</li>
           </ul>
-          <p>This local data is kept on your device by default and is not uploaded to or read by the developer; it may be included in device backups depending on your backup settings (see Section 8). When you are signed in to iCloud and have not turned off iCloud for the App in system settings, the items listed in Section 3 sync automatically through Apple iCloud.</p>
+          <p>This local data is kept on your device by default and is not uploaded to or read by the developer; it may be included in device backups depending on your backup settings (see Section 8). The privacy consent version is stored locally only and is not synced through iCloud. Local data format upgrades (for example, migrating from an older version to the current version) happen only on this device and preserve your data. When you have agreed to the current privacy notice, are signed in to iCloud, and have not turned off iCloud for the App in system settings, the items listed in Section 3 sync automatically through Apple iCloud.</p>
+          <p>Before you agree to the privacy notice, the App does not load the user state file, record reading history or today's view, schedule daily reminders, show quote text in the widget, or read or write iCloud sync snapshots.</p>
         </section>
 
         <section class="policy-section" id="icloud-sync">
           <h2><span class="section-num" aria-hidden="true">03</span>Optional iCloud sync</h2>
-          <p>iCloud sync is optional and is not required to use the App. It is controlled by the system: when you are signed in to iCloud and have not turned off iCloud for the App in system settings, the App automatically uses Apple's iCloud key-value storage to sync data across devices signed in to the same Apple account; no separate account or sign-in is required inside the App. iCloud is provided and processed by Apple; the developer does not operate sync servers and cannot access this data.</p>
+          <p>iCloud sync is optional and is not required to use the App. After you agree to the privacy notice, it is controlled by the system: when you are signed in to iCloud and have not turned off iCloud for the App in system settings, the App uses Apple's iCloud key-value storage to sync data across devices signed in to the same Apple account; no separate account or sign-in is required inside the App. iCloud is provided and processed by Apple; the developer does not operate sync servers and cannot access this data.</p>
           <h3>Data that is synced</h3>
           <ul>
             <li>Favorites, including deletion tombstones;</li>
@@ -143,8 +159,8 @@
             <li>Widget state.</li>
           </ul>
           <p>Purchased draw balance and the transaction ledger stay on this device only, so iCloud sync can never duplicate or roll back purchased draws.</p>
-          <p>A per-install random device snapshot identifier is randomly generated for each installation, and app updates keep the existing identifier; when iCloud sync is enabled and a snapshot is written, the identifier is stored with the synced snapshot in iCloud. It is not an advertising identifier (IDFA) and is not used for cross-app tracking.</p>
-          <p><strong>Stopping or deleting sync:</strong> You can at any time turn off the App's iCloud switch in system iCloud settings, sign out of iCloud, or delete the App's iCloud data using Apple's iCloud data management controls. After you stop syncing, local data remains available offline. Uninstalling the App removes local app data (subject to system backups), while cloud snapshots may persist in iCloud until you remove them through Apple's iCloud controls.</p>
+          <p>A per-install random device snapshot identifier is randomly generated for each installation, and app updates keep the existing identifier; after you agree to the privacy notice and iCloud sync is enabled and writes a snapshot, the identifier is stored with the synced snapshot in iCloud. It is not an advertising identifier (IDFA) and is not used for cross-app tracking.</p>
+          <p><strong>Stopping or deleting sync:</strong> To stop syncing at any time, turn off the App's iCloud switch in system iCloud settings or sign out of iCloud. After you stop syncing, local data remains available offline. iCloud snapshots are stored by Apple's iCloud key-value storage under your Apple account; the developer cannot access or delete them. The App does not provide a separate button to delete iCloud sync data, and whether Apple's iCloud storage management tools include key-value storage data depends on Apple's system implementation, so the developer cannot guarantee their deletion scope. Uninstalling the App removes local app data (subject to system backups), while cloud snapshots may persist in iCloud; if you later reinstall the App, agree to the privacy notice, and meet the sync conditions, synced data may be restored from iCloud.</p>
         </section>
 
         <section class="policy-section" id="purchases">
@@ -153,17 +169,17 @@
           <p>The App verifies transactions that match a purchase and credits draws only after verification. Each verified matching transaction is credited once. To prevent duplicate crediting, the App stores transaction identifiers and your purchase balance locally on this device.</p>
           <p>Purchased draws are non-transferable, are not synced through iCloud, and cannot be restored on another device through a RedQuote account (the App has no RedQuote account). Uninstalling the App or changing devices may cause unused purchased draws to be lost. Because the balance and transaction ledger stay on this device only, iCloud sync can never duplicate or roll back purchased draws.</p>
           <div class="callout">
-            <p><strong>Draw rules and probabilities:</strong> Free draws and pack draws use the same draw rules. Each draw selects with equal probability from 473 candidate entries and excludes the previously drawn card when other candidates exist; results may repeat. Draw probabilities are disclosed before purchase.</p>
+            <p><strong>Draw rules and probabilities:</strong> Free draws and pack draws use the same draw rules. The first draw selects with equal probability from 473 candidate entries (1/473 each). Each later draw first excludes the previously drawn card (probability 0) and selects with equal probability from the remaining 472 candidate entries (1/472 each); if fewer than two candidates exist, it falls back to the full candidate pool. Results may repeat. Draw probabilities are disclosed before purchase.</p>
           </div>
           <p>Refunds, billing, and payment method questions are handled by Apple; please use Apple's purchase support channels.</p>
         </section>
 
         <section class="policy-section" id="permissions">
           <h2><span class="section-num" aria-hidden="true">05</span>Permissions and device capabilities</h2>
-          <p>The App uses the following system permissions only for the corresponding features. You may decline them or change them at any time in system settings:</p>
+          <p>The App uses the following permissions and device capabilities only for the corresponding features. System permissions are under your control and can be changed at any time in system settings:</p>
           <ul>
             <li><strong>Notifications (optional):</strong> Used only for the local daily reminder. The reminder is off by default, defaults to 08:30, and uses local notifications only, with no remote push. If notification permission is declined, no reminders are sent. Local reminders use a rolling 30-day queue.</li>
-            <li><strong>Motion &amp; Fitness:</strong> Used for shake-to-draw only while the Draw screen is active. Motion data is processed live and never stored.</li>
+            <li><strong>Motion &amp; Fitness:</strong> Accelerometer data is read for shake-to-draw only while the Draw screen is active; motion data is processed live and never stored. The App does not trigger a Motion permission prompt itself; depending on your iOS version, Motion &amp; Fitness access may be listed or managed in system settings, and if it is unavailable or turned off you can still draw by tapping the button.</li>
             <li><strong>Photos (Add-Only):</strong> Used to save the 3:4 share poster and the four lock-screen wallpapers to your photo library. The App can add photos only and never reads your photo library. The four lock-screen wallpapers contain no QR codes, and the App does not change your wallpaper automatically; after saving, you set the wallpaper manually in system settings.</li>
           </ul>
           <p>The App does not request Camera, Location, Contacts, Health, or tracking (IDFA/ATT) permissions, and it does not use an advertising identifier.</p>
@@ -186,11 +202,12 @@
           <p>The developer holds no data about you, so there is no server-side data or account for the developer to delete. You can manage retention and deletion as follows:</p>
           <ul>
             <li><strong>Local data:</strong> Stored on your device until you uninstall the App or change the relevant settings. Uninstalling removes local app data, including the locally stored purchase balance and transaction ledger, though system backups may retain copies depending on your backup settings.</li>
-            <li><strong>iCloud data:</strong> Turn off the App's iCloud switch in system iCloud settings, sign out of iCloud, or delete the App's iCloud data using Apple's iCloud data management controls. Uninstalling the App does not automatically delete iCloud snapshots; they may persist in iCloud until you remove them through Apple's iCloud controls.</li>
+            <li><strong>iCloud data:</strong> Stop syncing by turning off the App's iCloud switch in system iCloud settings or signing out of iCloud. The App does not provide a separate button to delete iCloud sync data, and whether Apple's iCloud storage management tools include key-value storage data depends on Apple's system implementation. Uninstalling the App does not automatically delete iCloud snapshots; they may persist and may be restored if you reinstall the App, agree to the privacy notice, and meet the sync conditions.</li>
             <li><strong>Saved posters and wallpapers:</strong> Once saved, they remain in your photo library until you delete them there.</li>
-            <li><strong>Permissions:</strong> You can enable or disable Notifications, Motion &amp; Fitness, and Photos permissions in system settings.</li>
+            <li><strong>Permissions:</strong> You can enable or disable Notifications, Motion &amp; Fitness, and Photos permissions in system settings (whether Motion &amp; Fitness access is listed separately depends on your iOS version).</li>
             <li><strong>Purchases:</strong> Purchased balances and the transaction ledger are stored only on this device and may be lost after uninstalling or changing devices. Billing, refunds, and payment methods are managed by Apple.</li>
           </ul>
+          <p><strong>Your rights:</strong> Depending on applicable law, you may have rights to access, correct, delete, restrict, or object to processing, and to data portability, and you may lodge a complaint with your local regulator. Because the developer does not operate servers, does not hold your personal data, and the App has no account, you can exercise correction, deletion, and stop-sync choices directly on your device or in system settings without submitting a request to the developer. The App does not "sell" personal information (within the meaning of the CCPA) and does not process personal data for cross-context behavioral advertising.</p>
           <p>The reminder switch, permissions, and widget state are not synced and must be managed separately on each device.</p>
         </section>
 

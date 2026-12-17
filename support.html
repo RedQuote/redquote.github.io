@@ -9,9 +9,20 @@
   <meta name="theme-color" content="#F8F1E3" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#15110E" media="(prefers-color-scheme: dark)">
   <link rel="stylesheet" href="styles.css">
-  <link rel="alternate" hreflang="zh-Hans" href="support.html">
-  <link rel="alternate" hreflang="en" href="en/support.html">
-  <link rel="alternate" hreflang="x-default" href="support.html">
+  <link rel="canonical" href="https://redquote.github.io/support.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="红宝书 RedQuote">
+  <meta property="og:title" content="支持与常见问题 · 红宝书 RedQuote">
+  <meta property="og:description" content="红宝书 RedQuote 支持与常见问题：离线阅读、iCloud 同步与停止、购买与重复抽取、提醒与通知权限、小组件、壁纸保存、出处链接，以及通过 GitHub Issues 反馈问题。">
+  <meta property="og:url" content="https://redquote.github.io/support.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="支持与常见问题 · 红宝书 RedQuote">
+  <meta name="twitter:description" content="红宝书 RedQuote 支持与常见问题：离线阅读、iCloud 同步与停止、购买与重复抽取、提醒与通知权限、小组件、壁纸保存、出处链接，以及通过 GitHub Issues 反馈问题。">
+  <link rel="alternate" hreflang="zh-Hans" href="https://redquote.github.io/support.html">
+  <link rel="alternate" hreflang="en" href="https://redquote.github.io/en/support.html">
+  <link rel="alternate" hreflang="x-default" href="https://redquote.github.io/support.html">
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">跳到主要内容</a>
@@ -88,8 +99,12 @@
             </div>
             <div class="faq-item">
               <h3>收录了哪些内容？是否等同于某一原始版本？</h3>
-              <p>应用收录 473 则条目，分为 37 组：33 个篇章主题、补充语录、诗词选与题词。其中 437 则篇章条目由本项目自行编排，并非声称复刻某一原始版本；内容与出处校订仍在持续进行中。</p>
+              <p>应用收录 473 则条目，分为 37 组：33 个篇章主题、2 个补充语录分组（4 则特别卡与 22 则补录）、8 则诗词选与 2 则题词。其中 437 则篇章条目由本项目自行编排，并非声称复刻某一原始版本；内容与出处校订仍在持续进行中。</p>
               <p>您可以在全库或收藏中搜索，也可以用遮词背诵与语录日历辅助日常阅读。</p>
+            </div>
+            <div class="faq-item">
+              <h3>首次启动时的隐私说明与同意是什么？</h3>
+              <p>首次启动时，应用会先展示离线可读的双语隐私说明。只有您选择同意当前版本后，应用才会加载本地状态、记录阅读历史、安排本地提醒、在小组件展示正文并启用 iCloud 同步；选择暂不同意时，应用停留在说明页，不会记录这些行为，您可以随时重新查看并同意。同意的政策版本仅记录在本地并与小组件共享，不参与 iCloud 同步；政策版本重大更新后会再次请求同意。您可以在“设置 → 关于”中重新查看隐私说明与同意状态。</p>
             </div>
             <div class="faq-item">
               <h3>界面支持哪些语言？</h3>
@@ -103,7 +118,7 @@
           <div class="faq-list">
             <div class="faq-item">
               <h3>iCloud 同步是必需的吗？它是如何工作的？</h3>
-              <p>不是必需的。iCloud 同步完全可选：当您已登录 iCloud 且未在系统设置中关闭本应用的 iCloud 时，系统会自动同步，应用内没有单独的账号或注册步骤。它使用 Apple 的 iCloud 键值存储，在您使用同一 Apple 账户的设备之间同步数据；开发者不运营服务器，也无法访问这些数据。</p>
+              <p>不是必需的。iCloud 同步完全可选：在您同意隐私说明后，当您已登录 iCloud 且未在系统设置中关闭本应用的 iCloud 时，系统会自动同步，应用内没有单独的账号或注册步骤。它使用 Apple 的 iCloud 键值存储，在您使用同一 Apple 账户的设备之间同步数据；开发者不运营服务器，也无法访问这些数据。</p>
               <div class="mini-columns">
                 <div class="mini-panel">
                   <p class="mini-title">会同步</p>
@@ -131,8 +146,8 @@
             </div>
             <div class="faq-item">
               <h3>如何停止同步？卸载应用后会怎样？</h3>
-              <p>您可以在系统设置的 iCloud 中关闭本应用的 iCloud 开关、退出 iCloud 登录，或通过 Apple 的 iCloud 数据管理功能删除本应用的 iCloud 数据。停止同步后，本机数据仍可离线使用。</p>
-              <p>卸载应用会移除本机数据（包括本机保存的购买余额与交易账本），但系统备份可能保留副本；iCloud 中的同步快照可能继续保留，直到您通过 Apple 的 iCloud 管理功能将其删除。</p>
+              <p>您可以在系统设置的 iCloud 中关闭本应用的 iCloud 开关或退出 iCloud 登录，以停止同步；停止同步后，本机数据仍可离线使用。同步快照由 Apple 的 iCloud 键值存储保存在您的 Apple 账户下，开发者无法访问或代为删除。本应用不提供单独删除 iCloud 同步数据的按钮；Apple 的 iCloud 存储管理功能是否包含键值存储数据取决于 Apple 的系统实现，开发者无法保证其删除范围。</p>
+              <p>卸载应用会移除本机数据（包括本机保存的购买余额与交易账本），但系统备份可能保留副本；iCloud 中的同步快照可能继续保留，并在重新安装、同意隐私说明且满足同步条件后恢复。</p>
             </div>
             <div class="faq-item">
               <h3>为什么另一台设备上看不到已购次数、提醒开关或小组件？</h3>
@@ -147,7 +162,7 @@
             <div class="faq-item">
               <h3>免费抽取和补充包分别是什么规则？</h3>
               <p>每日抽取规则清晰公开：每个本地日有 3 次免费抽取机会。可选 +5 或 +20 次的消耗型补充包，通过 Apple StoreKit 购买；无订阅，免费次数与补充包使用同一抽取规则，结果可能重复。所有付款由 Apple 处理，价格以 App Store 本地店面显示为准。</p>
-              <p>概率说明：每次抽取在 473 个候选条目中等概率选取；当存在其他候选时，排除上一张抽到的卡片。抽取概率说明会在购买前展示。</p>
+              <p>概率说明：首次抽取在 473 个候选条目中等概率选取（每张 1/473）；之后每次抽取先排除上一张抽到的卡片（其概率为 0），再从其余 472 个候选条目中等概率选取（每张 1/472）；若候选不足两张则回退到全部候选。抽取结果可能重复，概率说明会在购买前展示。</p>
             </div>
             <div class="faq-item">
               <h3>购买后次数没有增加怎么办？可以“恢复购买”吗？</h3>
@@ -157,7 +172,7 @@
             </div>
             <div class="faq-item">
               <h3>为什么会抽到重复的卡片？</h3>
-              <p>抽取结果可能重复。每次抽取在 473 个候选条目中等概率选择，并在存在其他候选时排除上一张抽到的卡片，因此之后仍可能抽到之前出现过的卡片。抽到的卡片次数与重复记录属于 iCloud 同步范围；已购抽取次数余额与交易账本不会同步。</p>
+              <p>抽取结果可能重复。首次抽取在 473 个候选条目中等概率选择；之后每次先排除上一张抽到的卡片，再从其余 472 个候选条目中等概率选择，因此仍可能抽到之前出现过的卡片。抽到的卡片次数与重复记录属于 iCloud 同步范围；已购抽取次数余额与交易账本不会同步。</p>
             </div>
           </div>
         </section>
@@ -175,8 +190,8 @@
             </div>
             <div class="faq-item">
               <h3>应用会请求哪些权限？摇一摇用的是什么？</h3>
-              <p>应用仅按功能请求以下权限：通知（可选，仅用于本地每日提醒）；运动与健身（Motion &amp; Fitness，仅在每日抽取页面处于活动状态时用于“摇一摇”触发抽取，数据实时处理、不会存储）；照片“仅添加”（Add-Only，用于保存 3:4 分享海报与 4 款锁屏壁纸，从不读取您的相册）。</p>
-              <p>应用不请求相机、定位、通讯录、健康数据或跟踪（IDFA/ATT）权限。如果摇一摇没有反应，请检查系统设置中的运动与健身权限；该权限状态不会同步到其他设备。</p>
+              <p>应用仅按功能使用以下权限与设备能力：通知（可选，仅用于本地每日提醒）；运动与健身（Motion &amp; Fitness，仅在每日抽取页面处于活动状态时读取加速度传感器数据用于“摇一摇”触发抽取，数据实时处理、不会存储）；照片“仅添加”（Add-Only，用于保存 3:4 分享海报与 4 款锁屏壁纸，从不读取您的相册）。</p>
+              <p>应用不请求相机、定位、通讯录、健康数据或跟踪（IDFA/ATT）权限。应用不会主动弹出运动权限申请；不同 iOS 版本可能在系统设置中提供或管理运动与健身访问。如果摇一摇没有反应，可检查系统设置中的运动与健身访问（若系统提供），或直接点击按钮抽取；该权限状态不会同步到其他设备。</p>
             </div>
           </div>
         </section>
@@ -239,7 +254,7 @@
             </div>
             <div class="faq-item">
               <h3>如何删除数据或注销账号？</h3>
-              <p>本应用没有 RedQuote 账号，也没有可由开发者删除的服务器端数据，因此不存在账号注销。若要删除本机数据，请卸载应用（系统备份可能保留副本）；若要停止同步或删除 iCloud 中的数据，请参阅隐私政策<a href="privacy.html#icloud-sync">第 3 节“可选的 iCloud 同步”</a>与<a href="privacy.html#retention">第 8 节“保留、删除与您的选择”</a>。</p>
+              <p>本应用没有 RedQuote 账号，也没有可由开发者删除的服务器端数据，因此不存在账号注销。若要删除本机数据，请卸载应用（系统备份可能保留副本）；若要停止 iCloud 同步，可在系统设置的 iCloud 中关闭本应用的 iCloud 开关或退出 iCloud 登录。本应用不提供单独删除 iCloud 同步数据的按钮，Apple 的 iCloud 存储管理功能是否包含键值存储数据取决于 Apple 的系统实现。详见隐私政策<a href="privacy.html#icloud-sync">第 3 节“可选的 iCloud 同步”</a>与<a href="privacy.html#retention">第 8 节“保留、删除与您的选择”</a>。</p>
             </div>
           </div>
         </section>

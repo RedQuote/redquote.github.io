@@ -9,9 +9,20 @@
   <meta name="theme-color" content="#F8F1E3" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#15110E" media="(prefers-color-scheme: dark)">
   <link rel="stylesheet" href="../styles.css">
-  <link rel="alternate" hreflang="zh-Hans" href="../support.html">
-  <link rel="alternate" hreflang="en" href="support.html">
-  <link rel="alternate" hreflang="x-default" href="../support.html">
+  <link rel="canonical" href="https://redquote.github.io/en/support.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="红宝书 RedQuote">
+  <meta property="og:title" content="Support &amp; FAQ · RedQuote (红宝书)">
+  <meta property="og:description" content="RedQuote (红宝书) support and FAQ: offline reading, iCloud sync and how to stop it, purchases and duplicate draws, reminders and permissions, widget, saving wallpapers, source links, and reporting an issue via GitHub Issues.">
+  <meta property="og:url" content="https://redquote.github.io/en/support.html">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Support &amp; FAQ · RedQuote (红宝书)">
+  <meta name="twitter:description" content="RedQuote (红宝书) support and FAQ: offline reading, iCloud sync and how to stop it, purchases and duplicate draws, reminders and permissions, widget, saving wallpapers, source links, and reporting an issue via GitHub Issues.">
+  <link rel="alternate" hreflang="zh-Hans" href="https://redquote.github.io/support.html">
+  <link rel="alternate" hreflang="en" href="https://redquote.github.io/en/support.html">
+  <link rel="alternate" hreflang="x-default" href="https://redquote.github.io/support.html">
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -88,8 +99,12 @@
             </div>
             <div class="faq-item">
               <h3>What content is included? Is it the same as an original edition?</h3>
-              <p>The app includes 473 entries across 37 groups: 33 chapter themes, supplementary quotes, poetry selections, and inscriptions. The 437 chapter entries are organized by this project; this is not a claim of reproducing an original edition. Content and source review is ongoing.</p>
+              <p>The app includes 473 entries across 37 groups: 33 chapter themes, supplementary quotes (2 groups: 4 special cards and 22 selected supplements), 8 poetry selections, and 2 inscriptions. The 437 chapter entries are organized by this project; this is not a claim of reproducing an original edition. Content and source review is ongoing.</p>
               <p>You can search the full library or your favorites, and use masked-word recitation and the quote calendar alongside your daily reading.</p>
+            </div>
+            <div class="faq-item">
+              <h3>What is the privacy notice and consent on first launch?</h3>
+              <p>On first launch, the app shows an offline bilingual privacy notice. Only after you agree to the current version does the app load local state, record reading history, schedule local reminders, show quote text in the widget, and enable iCloud sync. If you choose not to agree, the app stays on the notice screen without recording those activities, and you can review and agree at any time. The agreed policy version is stored locally and shared with the widget, not synced through iCloud; a material policy update asks for your agreement again. You can review the privacy notice and consent status in Settings → About.</p>
             </div>
             <div class="faq-item">
               <h3>Which languages does the interface support?</h3>
@@ -103,7 +118,7 @@
           <div class="faq-list">
             <div class="faq-item">
               <h3>Is iCloud sync required? How does it work?</h3>
-              <p>No. iCloud sync is entirely optional: when you are signed in to iCloud and have not turned off iCloud for the app in system settings, the system syncs automatically and no separate account or sign-in is needed inside the app. It uses Apple's iCloud key-value storage to sync data across devices signed in to the same Apple account; the developer does not operate servers and cannot access this data.</p>
+              <p>No. iCloud sync is entirely optional: after you agree to the privacy notice, when you are signed in to iCloud and have not turned off iCloud for the app in system settings, the system syncs automatically and no separate account or sign-in is needed inside the app. It uses Apple's iCloud key-value storage to sync data across devices signed in to the same Apple account; the developer does not operate servers and cannot access this data.</p>
               <div class="mini-columns">
                 <div class="mini-panel">
                   <p class="mini-title">Synced</p>
@@ -131,8 +146,8 @@
             </div>
             <div class="faq-item">
               <h3>How do I stop syncing? What happens if I uninstall the app?</h3>
-              <p>In system iCloud settings you can turn off the app's iCloud switch, sign out of iCloud, or delete the app's iCloud data using Apple's iCloud data management controls. After you stop syncing, local data remains available offline.</p>
-              <p>Uninstalling the app removes local app data (including the locally stored purchase balance and transaction ledger), though system backups may retain copies. Cloud snapshots may persist in iCloud until you remove them through Apple's iCloud controls.</p>
+              <p>In system iCloud settings you can turn off the app's iCloud switch or sign out of iCloud to stop syncing; after you stop syncing, local data remains available offline. Snapshots are stored by Apple's iCloud key-value storage under your Apple account, and the developer cannot access or delete them. The app does not provide a separate button to delete iCloud sync data, and whether Apple's iCloud storage management tools include key-value storage data depends on Apple's system implementation, so the developer cannot guarantee their deletion scope.</p>
+              <p>Uninstalling the app removes local app data (including the locally stored purchase balance and transaction ledger), though system backups may retain copies. Cloud snapshots may persist in iCloud and may be restored if you later reinstall the app, agree to the privacy notice, and meet the sync conditions.</p>
             </div>
             <div class="faq-item">
               <h3>Why can't I see my purchased draws, reminder switch, or widget on another device?</h3>
@@ -147,7 +162,7 @@
             <div class="faq-item">
               <h3>What are the rules for free draws and draw packs?</h3>
               <p>The daily draw follows clear, disclosed rules: each local day includes 3 free draws. Optional +5 and +20 consumable draw packs can be purchased through Apple StoreKit; there is no subscription, free draws and packs use the same draw rules, and results may repeat. All payments are processed by Apple, and prices are shown by your local App Store storefront.</p>
-              <p>Probabilities: each draw selects with equal probability from 473 candidate entries and excludes the previously drawn card when other candidates exist. Draw probabilities are disclosed before purchase.</p>
+              <p>Probabilities: the first draw selects with equal probability from 473 candidate entries (1/473 each). Each later draw first excludes the previously drawn card (probability 0) and selects with equal probability from the remaining 472 candidate entries (1/472 each); if fewer than two candidates exist, it falls back to the full candidate pool. Results may repeat, and draw probabilities are disclosed before purchase.</p>
             </div>
             <div class="faq-item">
               <h3>What if my draws do not appear after purchase? Can I restore a purchase?</h3>
@@ -157,7 +172,7 @@
             </div>
             <div class="faq-item">
               <h3>Why did I draw a duplicate card?</h3>
-              <p>Results may repeat. Each draw selects with equal probability from 473 candidate entries and excludes the previously drawn card when other candidates exist, so cards drawn earlier can still appear again later. Drawn card counts and duplicates are within the scope of iCloud sync; purchased draw balance and the transaction ledger are not.</p>
+              <p>Results may repeat. The first draw selects with equal probability from 473 candidate entries; each later draw first excludes the previously drawn card and selects with equal probability from the remaining 472 candidate entries, so cards drawn earlier can still appear again later. Drawn card counts and duplicates are within the scope of iCloud sync; purchased draw balance and the transaction ledger are not.</p>
             </div>
           </div>
         </section>
@@ -175,8 +190,8 @@
             </div>
             <div class="faq-item">
               <h3>Which permissions does the app request? What is shake-to-draw used for?</h3>
-              <p>The app requests only the permissions its features need: Notifications (optional, used only for the local daily reminder); Motion &amp; Fitness (used for shake-to-draw only while the Draw screen is active; data is processed live and never stored); and Photos Add-Only (used to save the 3:4 share poster and four lock-screen wallpapers; it never reads your photo library).</p>
-              <p>The app does not request Camera, Location, Contacts, Health, or tracking (IDFA/ATT) permissions. If shake-to-draw does not respond, check Motion &amp; Fitness permission in system settings; that permission status is not synced to other devices.</p>
+              <p>The app uses only the permissions and device capabilities its features need: Notifications (optional, used only for the local daily reminder); Motion &amp; Fitness (accelerometer data is read for shake-to-draw only while the Draw screen is active; data is processed live and never stored); and Photos Add-Only (used to save the 3:4 share poster and four lock-screen wallpapers; it never reads your photo library).</p>
+              <p>The app does not request Camera, Location, Contacts, Health, or tracking (IDFA/ATT) permissions. The app does not trigger a Motion permission prompt itself; depending on your iOS version, Motion &amp; Fitness access may be listed or managed in system settings. If shake-to-draw does not respond, check Motion &amp; Fitness access in system settings (if provided by your iOS version) or tap the draw button instead; that permission status is not synced to other devices.</p>
             </div>
           </div>
         </section>
@@ -239,7 +254,7 @@
             </div>
             <div class="faq-item">
               <h3>How do I delete my data or close an account?</h3>
-              <p>The app has no RedQuote account and no server-side data for the developer to delete, so there is no account to close. To remove local data, uninstall the app (system backups may retain copies). To stop syncing or delete iCloud data, see Section 3, <a href="privacy.html#icloud-sync">“Optional iCloud sync,”</a> and Section 8, <a href="privacy.html#retention">“Retention, deletion, and your choices,”</a> of the Privacy Policy.</p>
+              <p>The app has no RedQuote account and no server-side data for the developer to delete, so there is no account to close. To remove local data, uninstall the app (system backups may retain copies). To stop iCloud sync, turn off the app's iCloud switch in system iCloud settings or sign out of iCloud; the app does not provide a separate button to delete iCloud sync data, and whether Apple's iCloud storage management tools include key-value storage data depends on Apple's system implementation. See Section 3, <a href="privacy.html#icloud-sync">“Optional iCloud sync,”</a> and Section 8, <a href="privacy.html#retention">“Retention, deletion, and your choices,”</a> of the Privacy Policy.</p>
             </div>
           </div>
         </section>

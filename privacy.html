@@ -9,9 +9,20 @@
   <meta name="theme-color" content="#F8F1E3" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#15110E" media="(prefers-color-scheme: dark)">
   <link rel="stylesheet" href="styles.css">
-  <link rel="alternate" hreflang="zh-Hans" href="privacy.html">
-  <link rel="alternate" hreflang="en" href="en/privacy.html">
-  <link rel="alternate" hreflang="x-default" href="privacy.html">
+  <link rel="canonical" href="https://redquote.github.io/privacy.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="红宝书 RedQuote">
+  <meta property="og:title" content="隐私政策 · 红宝书 RedQuote">
+  <meta property="og:description" content="红宝书 RedQuote 隐私政策（版本 2.0，生效日期 2026-12-17）：本机数据、可选的 iCloud 同步、Apple StoreKit 购买、权限、无跟踪与联系方式。">
+  <meta property="og:url" content="https://redquote.github.io/privacy.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="隐私政策 · 红宝书 RedQuote">
+  <meta name="twitter:description" content="红宝书 RedQuote 隐私政策（版本 2.0，生效日期 2026-12-17）：本机数据、可选的 iCloud 同步、Apple StoreKit 购买、权限、无跟踪与联系方式。">
+  <link rel="alternate" hreflang="zh-Hans" href="https://redquote.github.io/privacy.html">
+  <link rel="alternate" hreflang="en" href="https://redquote.github.io/en/privacy.html">
+  <link rel="alternate" hreflang="x-default" href="https://redquote.github.io/privacy.html">
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">跳到主要内容</a>
@@ -95,8 +106,9 @@
           <h2 class="summary-title">要点速览</h2>
           <ul class="summary-list">
             <li>开发者不运营服务器，不通过本应用收集、接收或访问您的个人数据；本应用没有 RedQuote 账号。</li>
-            <li>阅读数据默认保存在您的设备本地；iCloud 同步完全可选，由 Apple iCloud 处理。</li>
+            <li>阅读数据默认保存在您的设备本地；iCloud 同步完全可选，由 Apple iCloud 处理，且仅在您同意隐私说明后启用。</li>
             <li>购买通过 Apple StoreKit 完成；已购抽取次数余额与交易账本仅保存在本机。</li>
+            <li>首次启动会先展示离线双语隐私说明；同意前不加载用户状态、不记录阅读、不安排提醒、不在小组件展示正文，也不启用 iCloud 同步。</li>
             <li>无广告、无分析、无第三方 SDK，也不进行跟踪。</li>
           </ul>
         </div>
@@ -104,6 +116,7 @@
         <section class="policy-section" id="scope">
           <h2><span class="section-num" aria-hidden="true">01</span>范围与联系</h2>
           <p>本隐私政策（版本 2.0，生效日期 2026-12-17）适用于 iPhone 与 iPad 应用“红宝书 / RedQuote”（以下简称“本应用”）。本政策说明本应用在您的设备本地、可选的 iCloud 同步以及通过 Apple StoreKit 购买时，分别如何处理信息。</p>
+          <p>首次启动时，应用会先展示离线可读的双语隐私说明；只有您选择同意当前版本后，应用才会加载本地状态、记录阅读历史、安排本地提醒、在小组件展示正文并启用 iCloud 同步。选择暂不同意时，应用停留在说明页，不会记录上述行为，您可以随时重新查看并同意。若隐私说明版本发生重大更新，应用会重新请求您的同意。</p>
           <p>开发者不运营服务器，也不通过本应用收集、接收或访问您的个人数据。本应用没有 RedQuote 账号系统。Apple 对 iCloud 与 StoreKit 的处理适用 Apple 自身的隐私政策；开发者无法访问您 Apple 账户中的 iCloud 内容或支付资料。如对本政策有疑问，请通过第 12 节所列的 GitHub Issues 联系开发者。</p>
         </section>
 
@@ -116,15 +129,18 @@
             <li>首次启动与全套收集标记（含全套完成日期、仪式展示与卡包引导标记）；</li>
             <li>当日免费抽取使用情况；</li>
             <li>偏好设置：文字大小、卡面字体、外观、提醒时间；</li>
+            <li>隐私同意版本（仅记录您已同意的政策版本，保存在应用与小组件共享的本地容器中）；</li>
+            <li>其他本地状态：上次抽到的语录标识、小组件添加引导与已添加标记、同步时钟与设备快照标识符；</li>
             <li>购买相关数据：已购抽取次数余额、交易标识符与交易账本（仅保存在本机，见第 4 节）；</li>
-            <li>系统管理的本地状态：通知权限、提醒开关、运动与健身及照片权限状态、本地提醒队列与小组件状态。</li>
+            <li>本地保存的开关、权限与系统状态：通知权限、提醒开关、运动与健身及照片权限状态、本地提醒队列与小组件状态。</li>
           </ul>
-          <p>以上本机数据默认保存在您的设备上，不会由开发者上传或读取；它可能按您的系统备份设置随设备备份一并保留（见第 8 节）。当您登录 iCloud 且未在系统设置中关闭本应用的 iCloud 时，第 3 节列出的项目会由系统通过 Apple iCloud 自动同步。</p>
+          <p>以上本机数据默认保存在您的设备上，不会由开发者上传或读取；它可能按您的系统备份设置随设备备份一并保留（见第 8 节）。隐私同意版本仅保存在本地，不参与 iCloud 同步。本地数据格式升级（例如从旧版本迁移到当前版本）仅在本机进行并保留您的数据。当您已同意当前隐私说明、登录 iCloud 且未在系统设置中关闭本应用的 iCloud 时，第 3 节列出的项目会由系统通过 Apple iCloud 自动同步。</p>
+          <p>在您同意隐私说明之前，应用不会加载用户状态文件、不会记录阅读历史或当日查看、不会安排每日提醒、不会在小组件展示语录正文，也不会读写 iCloud 同步快照。</p>
         </section>
 
         <section class="policy-section" id="icloud-sync">
           <h2><span class="section-num" aria-hidden="true">03</span>可选的 iCloud 同步</h2>
-          <p>iCloud 同步是可选的，并非使用本应用的必要条件。它由系统控制：当您已登录 iCloud 且未在系统设置中关闭本应用的 iCloud 时，本应用会自动使用 Apple 的 iCloud 键值存储（key-value storage）在您使用同一 Apple 账户的设备之间同步数据；应用内没有单独的账号或注册步骤。iCloud 由 Apple 提供并处理；开发者不运营同步服务器，也无法访问这些数据。</p>
+          <p>iCloud 同步是可选的，并非使用本应用的必要条件。在您同意隐私说明后，它由系统控制：当您已登录 iCloud 且未在系统设置中关闭本应用的 iCloud 时，本应用会使用 Apple 的 iCloud 键值存储（key-value storage）在您使用同一 Apple 账户的设备之间同步数据；应用内没有单独的账号或注册步骤。iCloud 由 Apple 提供并处理；开发者不运营同步服务器，也无法访问这些数据。</p>
           <h3>会同步的数据</h3>
           <ul>
             <li>收藏，包括删除墓碑；</li>
@@ -143,8 +159,8 @@
             <li>小组件状态。</li>
           </ul>
           <p>已购抽取次数余额与交易账本只保存在本机，因此 iCloud 同步不会重复增加或回滚您已购买的抽取次数。</p>
-          <p>每次全新安装都会随机生成一个设备快照标识符（应用更新会沿用原标识符）；当你启用 iCloud 同步并写入快照时，该标识符会随同步快照存入 iCloud。它不是广告标识符（IDFA），也不用于跨应用跟踪。</p>
-          <p><strong>停止或删除同步：</strong>您可以随时在系统设置的 iCloud 中关闭本应用的 iCloud 开关、退出 iCloud 登录，或通过 Apple 提供的 iCloud 数据管理功能删除本应用的 iCloud 数据。停止同步后，本机数据仍可离线使用。卸载本应用会移除本机数据（受系统备份影响），而 iCloud 中的同步快照可能继续保留，直到您通过 Apple 的 iCloud 管理功能将其删除。</p>
+          <p>每次全新安装都会随机生成一个设备快照标识符（应用更新会沿用原标识符）；当您同意隐私说明、启用 iCloud 同步并写入快照时，该标识符会随同步快照存入 iCloud。它不是广告标识符（IDFA），也不用于跨应用跟踪。</p>
+          <p><strong>停止或删除同步：</strong>您可以随时在系统设置的 iCloud 中关闭本应用的 iCloud 开关或退出 iCloud 登录，以停止同步；停止同步后，本机数据仍可离线使用。iCloud 同步快照由 Apple 的 iCloud 键值存储保存在您的 Apple 账户下，开发者无法访问或代为删除。本应用不提供单独删除 iCloud 同步数据的按钮；Apple 的 iCloud 存储管理功能是否包含键值存储数据取决于 Apple 的系统实现，开发者无法保证其删除范围。卸载本应用会移除本机数据（受系统备份影响），但 iCloud 中的同步快照可能继续保留；若之后重新安装、同意隐私说明并满足同步条件，仍可能从 iCloud 恢复同步数据。</p>
         </section>
 
         <section class="policy-section" id="purchases">
@@ -153,17 +169,17 @@
           <p>本应用会核验与购买匹配的交易，并仅在核验通过后入账；同一笔经核验且匹配的交易只入账一次。为防重复入账，本应用将交易标识符与购买余额保存在本机。</p>
           <p>已购抽取次数不可转让，不参与 iCloud 同步，也不能通过 RedQuote 账号在其他设备上恢复（本应用没有 RedQuote 账号）。卸载本应用或更换设备可能导致未使用的已购次数丢失。由于余额与交易账本仅保存在本机，iCloud 同步绝不会重复或回滚已购买的抽取次数。</p>
           <div class="callout">
-            <p><strong>抽取规则与概率说明：</strong>免费抽取与补充包抽取使用同一抽取规则。每次抽取在 473 个候选条目中等概率选取，并在存在其他候选时排除上一张抽到的卡片；抽取结果可能重复。抽取概率说明会在购买前展示。</p>
+            <p><strong>抽取规则与概率说明：</strong>免费抽取与补充包抽取使用同一抽取规则。首次抽取在 473 个候选条目中等概率选取（每张 1/473）；之后每次抽取先排除上一张抽到的卡片（其概率为 0），再从其余 472 个候选条目中等概率选取（每张 1/472）；若候选不足两张则回退到全部候选。抽取结果可能重复；抽取概率说明会在购买前展示。</p>
           </div>
           <p>退款、账单或支付方式问题由 Apple 负责处理，请使用 Apple 的购买支持渠道。</p>
         </section>
 
         <section class="policy-section" id="permissions">
           <h2><span class="section-num" aria-hidden="true">05</span>权限与设备能力</h2>
-          <p>本应用仅将以下系统权限用于对应功能；您可以拒绝授权，或随时在系统设置中更改：</p>
+          <p>本应用仅按功能使用以下权限与设备能力；系统权限由您控制，可随时在系统设置中更改：</p>
           <ul>
             <li><strong>通知（可选）：</strong>仅用于本地每日提醒。提醒默认关闭，默认时间为 08:30，仅使用本地通知，不使用远程推送；拒绝通知权限后不会发送提醒。本地提醒采用 30 天滚动队列。</li>
-            <li><strong>运动与健身（Motion &amp; Fitness）：</strong>仅在每日抽取（Draw）页面处于活动状态时用于“摇一摇”触发抽取；运动数据仅实时处理，不会存储。</li>
+            <li><strong>运动与健身（Motion &amp; Fitness）：</strong>仅在每日抽取（Draw）页面处于活动状态时读取加速度传感器数据，用于“摇一摇”触发抽取；运动数据仅实时处理，不会存储。应用不会主动弹出运动权限申请；不同 iOS 版本可能在系统设置中提供或管理运动与健身访问，如该访问不可用或被关闭，仍可点击按钮抽取。</li>
             <li><strong>照片（仅添加 / Add-Only）：</strong>用于将 3:4 分享海报与 4 款锁屏壁纸保存到系统相册。本应用仅能添加照片，从不读取您的相册内容；4 款锁屏壁纸不含二维码，应用不会自动更改您的壁纸，保存后需由您在系统中手动设置。</li>
           </ul>
           <p>本应用不请求相机、定位、通讯录、健康数据或跟踪（IDFA/ATT）权限，也不使用广告标识符。</p>
@@ -186,11 +202,12 @@
           <p>开发者不保存您的数据，因此没有可由开发者删除的服务器端数据或账号。您可以按以下方式管理保留与删除：</p>
           <ul>
             <li><strong>本机数据：</strong>保存在设备上，直到您卸载本应用或更改相应设置；卸载会移除本机数据，包括本机保存的购买余额与交易账本，但系统备份可能保留副本（具体取决于您的备份设置）。</li>
-            <li><strong>iCloud 数据：</strong>在系统设置的 iCloud 中关闭本应用的 iCloud 开关、退出 iCloud，或通过 Apple 提供的 iCloud 数据管理功能删除本应用的 iCloud 数据。卸载本应用不会自动删除 iCloud 中的同步快照；这些快照可能继续保留在 iCloud 中，直到您通过 Apple 的 iCloud 管理功能将其删除。</li>
+            <li><strong>iCloud 数据：</strong>在系统设置的 iCloud 中关闭本应用的 iCloud 开关或退出 iCloud 登录以停止同步；本应用不提供单独删除 iCloud 同步数据的按钮，Apple 的 iCloud 存储管理功能是否包含键值存储数据取决于 Apple 的系统实现。卸载本应用不会自动删除 iCloud 中的同步快照；这些快照可能继续保留，并在重新安装、同意隐私说明且满足同步条件后恢复。</li>
             <li><strong>已保存的海报与壁纸：</strong>保存后会留在系统相册中，直到您在相册中删除。</li>
-            <li><strong>权限：</strong>您可以在系统设置中开启或关闭通知、运动与健身及照片权限。</li>
+            <li><strong>权限：</strong>您可以在系统设置中开启或关闭通知、运动与健身及照片权限（运动与健身访问是否单独列出取决于 iOS 版本）。</li>
             <li><strong>购买：</strong>已购余额与交易账本仅保存在本机，卸载或更换设备后可能丢失；账单、退款与支付方式由 Apple 管理。</li>
           </ul>
+          <p><strong>您的权利：</strong>在适用法律下，您可能享有访问、更正、删除、限制或反对处理以及数据可携带等权利，并可向当地监管机构投诉。由于开发者不运营服务器、不保存您的个人数据且应用没有账号，您可直接在本机或系统设置中行使更正、删除与停止同步等选择，无需向开发者提交请求。本应用不“出售”个人信息（CCPA 意义上的 sale），也不为跨情境行为广告处理个人数据。</p>
           <p>提醒开关、权限与小组件状态不参与同步，需要在每台设备上分别管理。</p>
         </section>
 

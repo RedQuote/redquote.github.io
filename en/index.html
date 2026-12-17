@@ -9,9 +9,20 @@
   <meta name="theme-color" content="#F8F1E3" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#15110E" media="(prefers-color-scheme: dark)">
   <link rel="stylesheet" href="../styles.css">
-  <link rel="alternate" hreflang="zh-Hans" href="../index.html">
-  <link rel="alternate" hreflang="en" href="index.html">
-  <link rel="alternate" hreflang="x-default" href="../index.html">
+  <link rel="canonical" href="https://redquote.github.io/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="红宝书 RedQuote">
+  <meta property="og:title" content="RedQuote (红宝书) — A native, offline-first quote reader for iPhone and iPad">
+  <meta property="og:description" content="RedQuote (红宝书) is a native, offline-first quote reader for iPhone and iPad (iOS / iPadOS 17 and later): 473 entries, masked-word recitation, daily draws, optional iCloud sync, no ads, no tracking. App release in preparation.">
+  <meta property="og:url" content="https://redquote.github.io/en/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="RedQuote (红宝书) — A native, offline-first quote reader for iPhone and iPad">
+  <meta name="twitter:description" content="RedQuote (红宝书) is a native, offline-first quote reader for iPhone and iPad (iOS / iPadOS 17 and later): 473 entries, masked-word recitation, daily draws, optional iCloud sync, no ads, no tracking. App release in preparation.">
+  <link rel="alternate" hreflang="zh-Hans" href="https://redquote.github.io/">
+  <link rel="alternate" hreflang="en" href="https://redquote.github.io/en/">
+  <link rel="alternate" hreflang="x-default" href="https://redquote.github.io/">
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -67,7 +78,7 @@
               <p class="plate-sub">RedQuote · Offline quote reader</p>
               <dl class="plate-stats">
                 <div class="plate-stat">
-                  <dt>Curated entries</dt>
+                  <dt>Included entries</dt>
                   <dd>473</dd>
                 </div>
                 <div class="plate-stat">
@@ -115,14 +126,14 @@
                 <span class="feature-tag">Library · Daily quote</span>
               </div>
               <h3 id="feature-library-title">A daily quote, and a carefully organized pocket library</h3>
-              <p>Open the app each day and begin with one passage. RedQuote includes 473 entries across 37 groups: 33 chapter themes, supplementary quotes, poetry selections, and inscriptions. Browse by theme, or search the full library or your favorites for a line you remember.</p>
+              <p>Open the app each day and begin with one passage. RedQuote includes 473 entries across 37 groups: 33 chapter themes, supplementary quotes (2 groups: 4 special cards and 22 selected supplements), 8 poetry selections, and 2 inscriptions. Browse by theme, or search the full library or your favorites for a line you remember.</p>
               <p>The content ships with the app, so it works offline. The daily quote, full-library search, and favorites search make rereading and finding passages straightforward.</p>
             </div>
             <div class="library-panel">
               <div class="library-numbers">
                 <div class="lib-stat">
                   <span class="lib-num">473</span>
-                  <span class="lib-label">curated entries</span>
+                  <span class="lib-label">included entries</span>
                 </div>
                 <div class="lib-stat">
                   <span class="lib-num">37</span>
@@ -137,7 +148,7 @@
                   <span class="lib-label">chapter entries</span>
                 </div>
               </div>
-              <p class="lib-breakdown">33 chapter themes · supplementary quotes · poetry selections · inscriptions</p>
+              <p class="lib-breakdown">33 chapter themes · 2 supplementary groups (4 + 22) · poetry selections (8) · inscriptions (2)</p>
               <p class="editorial-note"><strong>Editorial note:</strong> The 437 chapter entries are organized by this project; this is not a claim of reproducing an original edition. Content and source review is ongoing.</p>
             </div>
           </article>
@@ -161,7 +172,7 @@
             <p>The daily draw follows clear, disclosed rules: each local day includes 3 free draws. Optional +5 and +20 consumable draw packs can be purchased through Apple StoreKit; there is no subscription, free draws and packs use the same draw rules, and results may repeat.</p>
             <div class="note-box">
               <p class="note-title"><span aria-hidden="true">✦</span>Draw probabilities</p>
-              <p>Each draw selects with equal probability from 473 candidate entries and excludes the previously drawn card when other candidates exist. Probabilities are disclosed before purchase.</p>
+              <p>The first draw selects with equal probability from 473 candidate entries (1/473 each). Each later draw first excludes the previously drawn card (probability 0) and selects with equal probability from the remaining 472 candidate entries (1/472 each); results may repeat. Probabilities are disclosed before purchase.</p>
             </div>
           </article>
 
@@ -223,7 +234,7 @@
         <div class="section-head">
           <p class="eyebrow"><span class="eyebrow-star" aria-hidden="true">✦</span>Optional sync</p>
           <h2 id="icloud-title">Sync is a choice, not a requirement.</h2>
-          <p class="section-lead">iCloud sync is entirely optional and requires you to be signed in to iCloud without having turned off iCloud for the app in system settings; when enabled, sync happens automatically. It uses Apple's iCloud key-value storage and is processed by Apple under your Apple account; the developer does not operate servers and cannot access your iCloud data.</p>
+          <p class="section-lead">iCloud sync is entirely optional. After you agree to the privacy notice, it requires you to be signed in to iCloud without having turned off iCloud for the app in system settings; when enabled, sync happens automatically. It uses Apple's iCloud key-value storage and is processed by Apple under your Apple account; the developer does not operate servers and cannot access your iCloud data.</p>
         </div>
 
         <div class="sync-grid">
@@ -255,7 +266,7 @@
 
         <div class="note-box sync-notes">
           <p>A per-install random device snapshot identifier is randomly generated for each fresh installation and kept across updates; when iCloud sync is enabled and a snapshot is written, the identifier is stored with the synced snapshot in iCloud. It is not used for cross-app tracking. Reminder time is a preference and does sync; notification permission, the reminder switch, Motion &amp; Fitness and Photos permissions, and widget state do not sync.</p>
-          <p><strong>Stopping sync:</strong> In system iCloud settings you can turn off the app's iCloud switch, sign out of iCloud, or delete the app's iCloud data using Apple's iCloud data management controls. After you stop syncing, local data remains available offline. Uninstalling removes local app data (subject to system backups), while cloud snapshots may persist in iCloud until you remove them through Apple's iCloud controls.</p>
+          <p><strong>Stopping sync:</strong> In system iCloud settings you can turn off the app's iCloud switch or sign out of iCloud to stop syncing; after you stop syncing, local data remains available offline. Snapshots are stored by Apple iCloud key-value storage under your account, and the developer cannot access or delete them. The app does not provide a separate button to delete iCloud sync data, and whether Apple's iCloud storage management tools include key-value storage data depends on Apple's system implementation. Uninstalling removes local app data (subject to system backups), while cloud snapshots may persist in iCloud and may be restored after reinstalling, agreeing to the privacy notice, and meeting the sync conditions.</p>
           <p class="note-link"><a class="text-link" href="privacy.html#icloud-sync">Read the full sync and deletion details <span class="arrow" aria-hidden="true">→</span></a></p>
         </div>
       </div>

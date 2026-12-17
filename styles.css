@@ -196,7 +196,8 @@ strong {
 }
 
 main:focus {
-  outline: none;
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
 }
 
 .container {

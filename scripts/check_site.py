@@ -24,6 +24,8 @@ except Exception:  # pragma: no cover - depends on the host Python
 ROOT = Path(__file__).resolve().parent.parent
 ROOT_RESOLVED = ROOT.resolve()
 
+SITE_ORIGIN = "https://redquote.github.io"
+
 REQUIRED_FILES = [
     "index.html",
     "en/index.html",
@@ -38,6 +40,26 @@ REQUIRED_FILES = [
     "README.md",
     "scripts/check_site.py",
 ]
+
+CANONICAL_URLS = {
+    "index.html": f"{SITE_ORIGIN}/",
+    "en/index.html": f"{SITE_ORIGIN}/en/",
+    "privacy.html": f"{SITE_ORIGIN}/privacy.html",
+    "en/privacy.html": f"{SITE_ORIGIN}/en/privacy.html",
+    "support.html": f"{SITE_ORIGIN}/support.html",
+    "en/support.html": f"{SITE_ORIGIN}/en/support.html",
+}
+
+ABSOLUTE_PATH_TO_REL = {
+    "/": "index.html",
+    "/index.html": "index.html",
+    "/en/": "en/index.html",
+    "/en/index.html": "en/index.html",
+    "/privacy.html": "privacy.html",
+    "/en/privacy.html": "en/privacy.html",
+    "/support.html": "support.html",
+    "/en/support.html": "en/support.html",
+}
 
 ALLOWED_EXTERNAL = {
     "https://github.com/RedQuote/redquote.github.io/issues",
@@ -326,6 +348,16 @@ def allowed_external(url: str) -> bool:
     return normalized in ALLOWED_EXTERNAL
 
 
+def resolve_site_url(url: str) -> str | None:
+    """Map an absolute https://redquote.github.io/... URL to a site-relative page."""
+    parsed = urlsplit(url)
+    if parsed.scheme != "https" or parsed.netloc != "redquote.github.io":
+        return None
+    if parsed.query or parsed.fragment:
+        return None
+    return ABSOLUTE_PATH_TO_REL.get(parsed.path)
+
+
 def resolve_local_target(doc: Document, ref: str) -> tuple[str | None, str, str | None]:
     """Resolve a local href/src against the site root.
 
@@ -377,6 +409,9 @@ def check_required_files() -> list[str]:
         suffix = Path(rel).suffix.lower()
         if suffix in DISALLOWED_ASSET_SUFFIXES:
             errors.append(f"disallowed binary/image/font asset present: {rel}")
+    extra = sorted(set(rel for _path, rel in iter_site_files()) - set(REQUIRED_FILES))
+    for rel in extra:
+        errors.append(f"unexpected file present in site root: {rel}")
     return errors
 
 
@@ -455,6 +490,14 @@ def check_html_structure(docs: dict[str, Document]) -> list[str]:
             rel_tokens = set(attrs.get("rel", "").split())
             if rel_tokens == {"stylesheet"}:
                 stylesheets.append(attrs.get("href", ""))
+            elif rel_tokens == {"canonical"}:
+                expected_canonical = CANONICAL_URLS.get(rel)
+                if expected_canonical is None:
+                    errors.append(f"{rel}:{link['line']}: canonical link is not allowed on this page")
+                elif attrs.get("href", "") != expected_canonical:
+                    errors.append(
+                        f"{rel}:{link['line']}: canonical href must be {expected_canonical!r}"
+                    )
             elif "alternate" in rel_tokens:
                 if "hreflang" not in attrs:
                     errors.append(f"{rel}:{link['line']}: alternate link missing hreflang")
@@ -500,6 +543,38 @@ def check_html_structure(docs: dict[str, Document]) -> list[str]:
                 for el in metas
             ):
                 errors.append("404.html: missing noindex robots meta")
+        else:
+            expected_canonical = CANONICAL_URLS.get(rel)
+            canonical_links = [
+                link
+                for link in doc.elements("link")
+                if set(link["attrs"].get("rel", "").split()) == {"canonical"}
+            ]
+            if len(canonical_links) != 1:
+                errors.append(f"{rel}: expected exactly one canonical link, found {len(canonical_links)}")
+            metas_by_key: dict[tuple[str, str], str] = {}
+            for meta in metas:
+                attrs = meta["attrs"]
+                if "property" in attrs:
+                    metas_by_key[("property", attrs["property"])] = attrs.get("content", "")
+                if "name" in attrs:
+                    metas_by_key[("name", attrs["name"])] = attrs.get("content", "")
+            for prop in ("og:type", "og:site_name", "og:title", "og:description", "og:url", "og:locale"):
+                if not metas_by_key.get(("property", prop), "").strip():
+                    errors.append(f"{rel}: missing Open Graph meta property {prop}")
+            if metas_by_key.get(("property", "og:url"), "") != expected_canonical:
+                errors.append(f"{rel}: og:url must match canonical {expected_canonical!r}")
+            expected_locale = "zh_CN" if rel.startswith("index.html") or not rel.startswith("en/") else "en_US"
+            expected_alt = "en_US" if expected_locale == "zh_CN" else "zh_CN"
+            if metas_by_key.get(("property", "og:locale"), "") != expected_locale:
+                errors.append(f"{rel}: og:locale must be {expected_locale}")
+            if metas_by_key.get(("property", "og:locale:alternate"), "") != expected_alt:
+                errors.append(f"{rel}: og:locale:alternate must be {expected_alt}")
+            if metas_by_key.get(("name", "twitter:card"), "") != "summary":
+                errors.append(f"{rel}: twitter:card must be 'summary'")
+            for name in ("twitter:title", "twitter:description"):
+                if not metas_by_key.get(("name", name), "").strip():
+                    errors.append(f"{rel}: missing {name} meta")
     # Confirm every SVG was recorded inside a header or footer ancestor.
     for rel, doc in docs.items():
         # Ancestor relations are validated during parsing via the opening stack;
@@ -538,6 +613,21 @@ def check_links_and_assets(docs: dict[str, Document]) -> tuple[list[str], int, i
                 if value == "#":
                     errors.append(f"{where}: href=\"#\" is a placeholder, not a real target")
                     continue
+                if tag == "link":
+                    rel_tokens = set(attrs.get("rel", "").split())
+                    if rel_tokens == {"stylesheet"}:
+                        local_count += 1
+                        target_rel, fragment, error = resolve_local_target(doc, value)
+                        if error:
+                            errors.append(f"{where}: {error}")
+                        elif fragment:
+                            errors.append(f"{where}: stylesheet link must not contain a fragment")
+                        continue
+                    if rel_tokens == {"canonical"} or ("alternate" in rel_tokens and "hreflang" in attrs):
+                        if resolve_site_url(value) is None:
+                            errors.append(f"{where}: site link must be an absolute https://redquote.github.io/ URL: {value}")
+                        local_count += 1
+                        continue
                 parsed = urlsplit(value)
                 external = parsed.scheme.lower() in ("http", "https") or value.startswith("//")
                 if external:
@@ -645,9 +735,11 @@ def check_bilingual(docs: dict[str, Document]) -> list[str]:
                 if "alternate" in rel_tokens and "hreflang" in link["attrs"]:
                     hreflang = link["attrs"]["hreflang"]
                     href = link["attrs"].get("href", "")
-                    target_rel, _fragment, error = resolve_local_target(doc, href)
-                    if error or target_rel is None:
-                        errors.append(f"{doc.rel}: hreflang={hreflang} link does not resolve: {href}")
+                    target_rel = resolve_site_url(href)
+                    if target_rel is None:
+                        errors.append(
+                            f"{doc.rel}: hreflang={hreflang} link must be an absolute {SITE_ORIGIN}/ page URL: {href}"
+                        )
                         continue
                     if hreflang in alternates:
                         errors.append(f"{doc.rel}: duplicate hreflang=\"{hreflang}\" link")
@@ -705,6 +797,9 @@ HOME_CHECKS_ZH: list[tuple[str, list[str]]] = [
             r"37组",
             r"33个篇章主题",
             r"补充语录",
+            r"2个补充语录分组",
+            r"22则补录",
+            r"8则诗词选与2则题词",
             r"诗词选",
             r"题词",
             r"437则篇章条目由本项目自行编排",
@@ -772,6 +867,7 @@ HOME_CHECKS_ZH: list[tuple[str, list[str]]] = [
         "iCloud synced items",
         [
             r"iCloud同步完全可选",
+            r"同意隐私说明后",
             r"已登录iCloud",
             r"iCloud键值存储",
             r"删除墓碑",
@@ -796,6 +892,7 @@ HOME_CHECKS_ZH: list[tuple[str, list[str]]] = [
             r"退出iCloud",
             r"系统备份",
             r"iCloud中的同步快照可能继续保留",
+            r"不提供单独删除iCloud同步数据的按钮",
         ],
     ),
     (
@@ -823,6 +920,8 @@ HOME_CHECKS_EN: list[tuple[str, list[str]]] = [
             r"473 entries across 37 groups",
             r"33 chapter themes",
             r"supplementary quotes",
+            r"2 groups: 4 special cards and 22 selected supplements",
+            r"8 poetry selections, and 2 inscriptions",
             r"poetry selections",
             r"inscriptions",
             r"437 chapter entries are organized by this project",
@@ -895,6 +994,7 @@ HOME_CHECKS_EN: list[tuple[str, list[str]]] = [
         "iCloud synced items",
         [
             r"iCloud sync is entirely optional",
+            r"After you agree to the privacy notice",
             r"signed in to iCloud",
             r"iCloud key-value storage",
             r"deletion tombstones",
@@ -918,6 +1018,7 @@ HOME_CHECKS_EN: list[tuple[str, list[str]]] = [
             r"sign out of iCloud",
             r"system backups",
             r"cloud snapshots may persist in iCloud",
+            r"does not provide a separate button to delete iCloud sync data",
         ],
     ),
     (
@@ -967,6 +1068,11 @@ PRIVACY_CHECKS: list[tuple[str, list[str], list[str]]] = [
         [
             r"本机存储的数据",
             r"保存在您的设备本地",
+            r"隐私同意版本",
+            r"上次抽到的语录标识",
+            r"同步时钟与设备快照标识符",
+            r"本地提醒队列",
+            r"本地数据格式升级",
             r"已购抽取次数余额",
             r"交易标识符与交易账本",
             r"通知权限、提醒开关",
@@ -975,10 +1081,38 @@ PRIVACY_CHECKS: list[tuple[str, list[str], list[str]]] = [
         [
             r"Data stored locally",
             r"stored locally on your device",
+            r"Privacy consent version",
+            r"last drawn quote identifier",
+            r"sync clocks",
+            r"device snapshot identifier",
+            r"Local data format upgrades",
             r"purchased draw balance",
             r"transaction identifiers, and the transaction ledger",
             r"notification permission, the reminder switch",
             r"local reminder queue, and widget state",
+        ],
+    ),
+    (
+        "privacy consent gate and local consent record",
+        [
+            r"首次启动时，应用会先展示离线可读的双语隐私说明",
+            r"只有您选择同意当前版本后",
+            r"不会加载用户状态文件",
+            r"不会记录阅读历史",
+            r"不会在小组件展示语录正文",
+            r"不会读写iCloud同步快照",
+            r"隐私同意版本仅保存在本地，不参与iCloud同步",
+            r"重新请求您的同意",
+        ],
+        [
+            r"On first launch, the App shows an offline bilingual privacy notice",
+            r"Only after you agree to the current version",
+            r"does not load the user state file",
+            r"does not load the local state file|record reading history or today's view",
+            r"show quote text in the widget",
+            r"does not load the user state file, record reading history or today's view, schedule daily reminders, show quote text in the widget, or read or write iCloud sync snapshots",
+            r"privacy consent version is stored locally only and is not synced through iCloud",
+            r"asks for your agreement again",
         ],
     ),
     (
@@ -1062,13 +1196,15 @@ PRIVACY_CHECKS: list[tuple[str, list[str], list[str]]] = [
         [
             r"系统设置的iCloud中关闭本应用的iCloud开关",
             r"退出iCloud登录",
-            r"iCloud数据管理功能删除本应用的iCloud数据",
+            r"本应用不提供单独删除iCloud同步数据的按钮",
+            r"Apple的iCloud存储管理功能是否包含键值存储数据取决于Apple的系统实现",
             r"本机数据仍可离线使用",
         ],
         [
             r"turn off the App's iCloud switch in system iCloud settings",
             r"sign out of iCloud",
-            r"iCloud data management controls",
+            r"does not provide a separate button to delete iCloud sync data",
+            r"iCloud storage management tools include key-value storage data depends on Apple's system implementation",
             r"local data remains available offline",
         ],
     ),
@@ -1077,12 +1213,12 @@ PRIVACY_CHECKS: list[tuple[str, list[str], list[str]]] = [
         [
             r"卸载本应用会移除本机数据（受系统备份影响）",
             r"iCloud中的同步快照可能继续保留",
-            r"iCloud管理功能将其删除",
+            r"重新安装、同意隐私说明且满足同步条件",
         ],
         [
             r"Uninstalling the App removes local app data \(subject to system backups\)",
             r"cloud snapshots may persist in iCloud",
-            r"iCloud controls",
+            r"reinstall the App, agree to the privacy notice, and meet the sync conditions",
         ],
     ),
     (
@@ -1137,13 +1273,17 @@ PRIVACY_CHECKS: list[tuple[str, list[str], list[str]]] = [
         "draw probabilities",
         [
             r"473个候选条目中等概率选取",
+            r"每张1/473",
             r"排除上一张抽到的卡片",
+            r"每张1/472",
             r"抽取结果可能重复",
             r"抽取概率说明会在购买前展示",
         ],
         [
             r"473 candidate entries",
+            r"1/473 each",
             r"excludes the previously drawn card",
+            r"1/472 each",
             r"results may repeat",
             r"Draw probabilities are disclosed before purchase",
         ],
@@ -1177,12 +1317,16 @@ PRIVACY_CHECKS: list[tuple[str, list[str], list[str]]] = [
             r"摇一摇",
             r"实时处理",
             r"不会存储",
+            r"应用不会主动弹出运动权限申请",
+            r"仍可点击按钮抽取",
         ],
         [
             r"Motion & Fitness",
             r"only while the Draw screen is active",
             r"shake-to-draw",
             r"processed live and never stored",
+            r"does not trigger a Motion permission prompt itself",
+            r"still draw by tapping the button",
         ],
     ),
     (
@@ -1255,6 +1399,10 @@ PRIVACY_CHECKS: list[tuple[str, list[str], list[str]]] = [
             r"留在系统相册中",
             r"在系统设置中开启或关闭通知、运动与健身及照片权限",
             r"提醒开关、权限与小组件状态不参与同步",
+            r"您的权利",
+            r"数据可携带",
+            r"向当地监管机构投诉",
+            r"不“出售”个人信息",
         ],
         [
             r"Retention, deletion, and your choices",
@@ -1264,6 +1412,10 @@ PRIVACY_CHECKS: list[tuple[str, list[str], list[str]]] = [
             r"remain in your photo library",
             r"enable or disable Notifications, Motion & Fitness, and Photos permissions",
             r"reminder switch, permissions, and widget state are not synced",
+            r"Your rights",
+            r"data portability",
+            r"local regulator",
+            r'does not "sell" personal information',
         ],
     ),
     (
@@ -1330,6 +1482,10 @@ SUPPORT_CHECKS: dict[str, tuple[list[str], list[str]]] = {
             r"离线优先",
             r"收录473则条目",
             r"37组",
+            r"首次启动时的隐私说明与同意是什么",
+            r"离线可读的双语隐私说明",
+            r"只有您选择同意当前版本后",
+            r"不参与iCloud同步",
             r"437则篇章条目由本项目自行编排",
             r"并非声称复刻某一原始版本",
             r"内容与出处校订仍在持续进行中",
@@ -1343,6 +1499,10 @@ SUPPORT_CHECKS: dict[str, tuple[list[str], list[str]]] = {
             r"work without a network connection",
             r"offline-first",
             r"473 entries across 37 groups",
+            r"privacy notice and consent on first launch",
+            r"offline bilingual privacy notice",
+            r"Only after you agree to the current version",
+            r"not synced through iCloud",
             r"437 chapter entries are organized by this project",
             r"not a claim of reproducing an original edition",
             r"Content and source review is ongoing",
@@ -1357,6 +1517,7 @@ SUPPORT_CHECKS: dict[str, tuple[list[str], list[str]]] = {
         [
             r"iCloud同步是必需的吗",
             r"iCloud同步完全可选",
+            r"同意隐私说明后",
             r"已登录iCloud",
             r"iCloud键值存储",
             r"删除墓碑",
@@ -1371,9 +1532,12 @@ SUPPORT_CHECKS: dict[str, tuple[list[str], list[str]]] = {
             r"卸载应用会移除本机数据",
             r"系统备份可能保留副本",
             r"iCloud中的同步快照可能继续保留",
+            r"本应用不提供单独删除iCloud同步数据的按钮",
+            r"重新安装、同意隐私说明且满足同步条件后恢复",
         ],
         [
             r"iCloud sync is entirely optional",
+            r"after you agree to the privacy notice",
             r"signed in to iCloud",
             r"iCloud key-value storage",
             r"deletion tombstones",
@@ -1388,6 +1552,8 @@ SUPPORT_CHECKS: dict[str, tuple[list[str], list[str]]] = {
             r"Uninstalling the app removes local app data",
             r"system backups",
             r"Cloud snapshots may persist in iCloud",
+            r"does not provide a separate button to delete iCloud sync data",
+            r"reinstall the app, agree to the privacy notice, and meet the sync conditions",
         ],
     ),
     "purchases": (
@@ -1399,7 +1565,9 @@ SUPPORT_CHECKS: dict[str, tuple[list[str], list[str]]] = {
             r"同一抽取规则",
             r"结果可能重复",
             r"473个候选条目中等概率选取",
+            r"每张1/473",
             r"排除上一张抽到的卡片",
+            r"每张1/472",
             r"概率说明会在购买前展示",
             r"恢复购买",
             r"交易标识符与购买余额保存在本机",
@@ -1419,7 +1587,9 @@ SUPPORT_CHECKS: dict[str, tuple[list[str], list[str]]] = {
             r"same draw rules",
             r"results may repeat",
             r"equal probability from 473 candidate entries",
+            r"1/473 each",
             r"excludes the previously drawn card",
+            r"1/472 each",
             r"disclosed before purchase",
             r"restore a purchase",
             r"transaction identifiers and your purchase balance locally on this device",
@@ -1442,6 +1612,8 @@ SUPPORT_CHECKS: dict[str, tuple[list[str], list[str]]] = {
             r"运动与健身",
             r"摇一摇",
             r"实时处理、不会存储",
+            r"应用不会主动弹出运动权限申请",
+            r"或直接点击按钮抽取",
             r"仅添加",
             r"从不读取您的相册",
             r"不请求相机、定位、通讯录、健康数据或跟踪（IDFA/ATT）权限",
@@ -1456,6 +1628,8 @@ SUPPORT_CHECKS: dict[str, tuple[list[str], list[str]]] = {
             r"Motion & Fitness",
             r"shake-to-draw",
             r"processed live and never stored",
+            r"does not trigger a Motion permission prompt itself",
+            r"or tap the draw button instead",
             r"Photos Add-Only",
             r"never reads your photo library",
             r"does not request Camera, Location, Contacts, Health, or tracking",

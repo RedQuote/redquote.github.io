@@ -5,6 +5,8 @@ Static, bilingual (Simplified Chinese + English) information site for the RedQuo
 - Plain HTML and one CSS file; no build step.
 - No client-side JavaScript: language switching uses static links, navigation uses anchors, and dark mode follows `prefers-color-scheme`.
 - No external fonts, images, scripts, analytics, CDNs, or third-party resources. Outbound links are limited to the public GitHub Issues page and Apple's Privacy Policy.
+- Each indexable page declares an absolute canonical URL, Open Graph / Twitter summary metadata, and absolute `hreflang` alternates on `https://redquote.github.io/`.
+- The privacy policy and support FAQ truthfully describe the first-run privacy consent gate, the exact local data inventory, accurate draw probabilities (first draw 1/473; later draws exclude the previous card and use 1/472), optional native iCloud key-value sync (after consent), device-local permission/reminder/IAP boundaries, and the fact that the app currently has no separate in-app button to delete iCloud key-value snapshots.
 - App release status: **in preparation** (发布准备中). The site does not claim App Store availability.
 
 ## Files
@@ -49,15 +51,16 @@ python3 scripts/check_site.py
 
 The script is offline and uses only the Python 3 standard library. It checks:
 
-- required files, HTML tag balance, one `h1` per page, `lang` attributes, landmarks, and skip links;
+- an exact allowlist of the 12 expected site files (no extra `.env`, source, or credential files), HTML tag balance, one `h1` per page, `lang` attributes, landmarks, and skip links;
+- canonical links, Open Graph / Twitter metadata, and absolute `hreflang` alternates;
 - that every local `href`/`src` and fragment resolves, including root-relative 404 links;
 - external URLs are limited to the documented public channels; no scripts, fonts, images, iframes, forms, analytics, or CSS network imports;
 - bilingual pairs, reciprocal `hreflang` alternates, and header language switches;
-- privacy policy version/date, all 12 required sections, and required disclosures in both languages;
+- privacy policy version/date, all 12 required sections, consent-gate / local-data-inventory / iCloud-deletion / draw-probability / rights disclosures in both languages;
 - support FAQ topics, product facts on both home pages, and pending-release wording;
 - GitHub Pages workflow triggers, permissions, concurrency, environment, actions, and artifact path;
 - no unfinished tokens, fabricated contact details, App Store URLs, or out-of-scope files;
-- WCAG AA contrast for the palette's text/background pairs in light and dark themes;
+- WCAG AA contrast for the palette's text/background pairs in light and dark themes, and a visible `main:focus` indicator for skip-link navigation;
 - decorative stars are hidden from assistive technology and the inline SVG emblem appears only in the header and footer.
 
 It exits with status 0 when every check passes.
@@ -74,7 +77,8 @@ The workflow in `.github/workflows/pages.yml` deploys the repository root with G
 ## Editorial and privacy notes
 
 - Keep both languages materially equivalent when editing.
-- Privacy policy changes must update the version and effective date in both languages and in the footer of every page.
+- Privacy policy changes must update the version and effective date in both languages and in the footer of every page. If a material change requires users to re-consent, also bump `RQPrivacyNoticeVersion` / `AppContract.privacyNoticeVersion` and the policy version/date together.
+- Keep the iCloud deletion wording accurate: the app has no release in-app cloud-delete button, so do not promise app-side deletion or claim Apple's storage controls always erase key-value snapshots.
 - The only public contact channel is GitHub Issues (`https://github.com/RedQuote/redquote.github.io/issues`). Do not add email addresses, phone numbers, mailing addresses, or forms.
 - Do not add App Store download links or availability claims while the release is in preparation.
 - The emblem is a simple geometric inline SVG (double gold border + star). It must appear only in the header and footer, and it is decorative (`aria-hidden="true"`).
