@@ -143,7 +143,7 @@
             <li>Widget state.</li>
           </ul>
           <p>Purchased draw balance and the transaction ledger stay on this device only, so iCloud sync can never duplicate or roll back purchased draws.</p>
-          <p>A per-install random device snapshot identifier is also stored in iCloud: it is randomly generated for each installation, and app updates keep the existing identifier. It is not an advertising identifier (IDFA) and is not used for cross-app tracking.</p>
+          <p>A per-install random device snapshot identifier is randomly generated for each installation, and app updates keep the existing identifier; when iCloud sync is enabled and a snapshot is written, the identifier is stored with the synced snapshot in iCloud. It is not an advertising identifier (IDFA) and is not used for cross-app tracking.</p>
           <p><strong>Stopping or deleting sync:</strong> You can at any time turn off the App's iCloud switch in system iCloud settings, sign out of iCloud, or delete the App's iCloud data using Apple's iCloud data management controls. After you stop syncing, local data remains available offline. Uninstalling the App removes local app data (subject to system backups), while cloud snapshots may persist in iCloud until you remove them through Apple's iCloud controls.</p>
         </section>
 

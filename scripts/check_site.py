@@ -701,7 +701,7 @@ HOME_CHECKS_ZH: list[tuple[str, list[str]]] = [
     (
         "library",
         [
-            r"473则精选条目",
+            r"收录473则条目",
             r"37组",
             r"33个篇章主题",
             r"补充语录",
@@ -719,7 +719,7 @@ HOME_CHECKS_ZH: list[tuple[str, list[str]]] = [
     (
         "daily draw",
         [
-            r"确定性规则",
+            r"每日抽取规则清晰公开",
             r"每个本地日可免费抽取3次",
             r"\+5",
             r"\+20",
@@ -820,7 +820,7 @@ HOME_CHECKS_EN: list[tuple[str, list[str]]] = [
     (
         "library",
         [
-            r"473 curated entries across 37 groups",
+            r"473 entries across 37 groups",
             r"33 chapter themes",
             r"supplementary quotes",
             r"poetry selections",
@@ -844,7 +844,7 @@ HOME_CHECKS_EN: list[tuple[str, list[str]]] = [
     (
         "daily draw",
         [
-            r"daily draw is deterministic",
+            r"daily draw follows clear, disclosed rules",
             r"each local day includes 3 free draws",
             r"\+5 and \+20",
             r"consumable draw packs",
@@ -1328,7 +1328,7 @@ SUPPORT_CHECKS: dict[str, tuple[list[str], list[str]]] = {
         [
             r"没有网络时可以使用哪些功能",
             r"离线优先",
-            r"473则精选条目",
+            r"收录473则条目",
             r"37组",
             r"437则篇章条目由本项目自行编排",
             r"并非声称复刻某一原始版本",
@@ -1342,7 +1342,7 @@ SUPPORT_CHECKS: dict[str, tuple[list[str], list[str]]] = {
         [
             r"work without a network connection",
             r"offline-first",
-            r"473 curated entries across 37 groups",
+            r"473 entries across 37 groups",
             r"437 chapter entries are organized by this project",
             r"not a claim of reproducing an original edition",
             r"Content and source review is ongoing",
