@@ -51,7 +51,7 @@ python3 scripts/check_site.py
 
 The script is offline and uses only the Python 3 standard library. It checks:
 
-- an exact allowlist of the 12 expected site files (no extra `.env`, source, or credential files), HTML tag balance, one `h1` per page, `lang` attributes, landmarks, and skip links;
+- an exact allowlist of the 12 expected site files (no extra environment, source, or credential files), HTML tag balance, one `h1` per page, `lang` attributes, landmarks, and skip links;
 - canonical links, Open Graph / Twitter metadata, and absolute `hreflang` alternates;
 - that every local `href`/`src` and fragment resolves, including root-relative 404 links;
 - external URLs are limited to the documented public channels; no scripts, fonts, images, iframes, forms, analytics, or CSS network imports;
