@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["G2DGKXFDHZ.cn.rickytan.redquote"],
+        "components": [{ "/": "/" }]
+      }
+    ]
+  }
+}

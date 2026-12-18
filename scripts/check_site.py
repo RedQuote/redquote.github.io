@@ -10,6 +10,7 @@ syntax check when it happens to be installed). Exits 0 only if every check passe
 
 from __future__ import annotations
 
+import json
 import re
 import sys
 from html.parser import HTMLParser
@@ -26,7 +27,10 @@ ROOT_RESOLVED = ROOT.resolve()
 
 SITE_ORIGIN = "https://redquote.github.io"
 
+AASA = ".well-known/apple-app-site-association"
+
 REQUIRED_FILES = [
+    AASA,
     "index.html",
     "en/index.html",
     "privacy.html",
@@ -401,6 +405,13 @@ def check_required_files() -> list[str]:
             errors.append(f"missing required file: {rel}")
         elif rel != ".nojekyll" and path.stat().st_size == 0:
             errors.append(f"required file is empty: {rel}")
+    if (ROOT / AASA).is_file():
+        expected = {"appIDs": ["G2DGKXFDHZ.cn.rickytan.redquote"], "components": [{"/": "/"}]}
+        try:
+            if json.loads((ROOT / AASA).read_text(encoding="utf-8")) != {"applinks": {"details": [expected]}}:
+                errors.append("Universal Links must only match the main RedQuote app and the root path")
+        except ValueError as exc:
+            errors.append(f"Invalid association JSON: {exc}")
     nojekyll = ROOT / ".nojekyll"
     if nojekyll.is_file() and nojekyll.read_text(encoding="utf-8", errors="replace").strip():
         errors.append(".nojekyll must be an empty marker file")

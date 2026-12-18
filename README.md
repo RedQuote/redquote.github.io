@@ -21,6 +21,7 @@ Static, bilingual (Simplified Chinese + English) information site for the RedQuo
 | `en/support.html` | English support and FAQ |
 | `404.html` | Bilingual not-found page (root-relative paths) |
 | `styles.css` | Shared design system, responsive layout, light/dark themes |
+| `.well-known/apple-app-site-association` | iOS Universal Links for the exact root path only. Keep privacy, support and language pages on the web. |
 | `.nojekyll` | Tells GitHub Pages to serve files as-is |
 | `.github/workflows/pages.yml` | GitHub Pages deployment workflow |
 | `scripts/check_site.py` | Offline validation script |
