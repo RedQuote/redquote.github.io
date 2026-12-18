@@ -62,7 +62,6 @@ ABSOLUTE_PATH_TO_REL = {
 }
 
 ALLOWED_EXTERNAL = {
-    "https://github.com/RedQuote/redquote.github.io/issues",
     "https://www.apple.com/legal/privacy",
 }
 
@@ -513,14 +512,19 @@ def check_html_structure(docs: dict[str, Document]) -> list[str]:
                 continue
         if doc.parser.star_count == 0:
             errors.append(f"{rel}: expected decorative star ornaments (marked aria-hidden)")
-        # Inline emblem: exactly two SVGs, both in header/footer
-        svg_elements = doc.elements("svg")
-        if len(svg_elements) != 2:
-            errors.append(f"{rel}: expected 2 inline emblem SVGs (header + footer), found {len(svg_elements)}")
-        if doc.raw.count('stroke="#E3BC6A"') != 4:
-            errors.append(f"{rel}: expected double gold border strokes in the header and footer emblems")
-        if doc.raw.count("<polygon") != 2:
-            errors.append(f"{rel}: expected a star polygon in each emblem")
+        if rel in ("index.html", "en/index.html"):
+            icons = doc.elements("svg")
+            if len(icons) != 4 or any(icon["attrs"].get("aria-hidden") != "true" for icon in icons):
+                errors.append(f"{rel}: expected four decorative illustrations")
+        else:
+            # Inline emblem: exactly two SVGs, both in header/footer
+            svg_elements = doc.elements("svg")
+            if len(svg_elements) != 2:
+                errors.append(f"{rel}: expected 2 inline emblem SVGs (header + footer), found {len(svg_elements)}")
+            if doc.raw.count('stroke="#E3BC6A"') != 4:
+                errors.append(f"{rel}: expected double gold border strokes in the header and footer emblems")
+            if doc.raw.count("<polygon") != 2:
+                errors.append(f"{rel}: expected a star polygon in each emblem")
         # Page-specific checks
         if rel in ("privacy.html", "en/privacy.html", "support.html", "en/support.html"):
             current = "privacy.html" if "privacy" in rel else "support.html"
@@ -588,7 +592,7 @@ def check_html_structure(docs: dict[str, Document]) -> list[str]:
             footer_close = before.rfind("</footer>")
             in_header = header_open > header_close
             in_footer = footer_open > footer_close
-            if not (in_header or in_footer):
+            if not (in_header or in_footer or rel in ("index.html", "en/index.html")):
                 errors.append(f"{rel}: inline <svg> found outside header/footer")
     return errors
 
@@ -609,6 +613,8 @@ def check_links_and_assets(docs: dict[str, Document]) -> tuple[list[str], int, i
                 where = f"{rel}:{el['line']}"
                 if not value:
                     errors.append(f"{where}: empty {attr} attribute on <{tag}>")
+                    continue
+                if tag == "a" and attr == "href" and value == "mailto:vibesoft.dev@gmail.com":
                     continue
                 if value == "#":
                     errors.append(f"{where}: href=\"#\" is a placeholder, not a real target")
@@ -720,9 +726,9 @@ def check_bilingual(docs: dict[str, Document]) -> list[str]:
             errors.append(f"{zh_rel}: expected lang=\"zh-Hans\"")
         if en.html_lang != "en":
             errors.append(f"{en_rel}: expected lang=\"en\"")
-        if len(CJK_RE.findall(zh.text)) < 150:
+        if len(CJK_RE.findall(zh.text)) < (20 if family == "home" else 150):
             errors.append(f"{zh_rel}: Chinese body text looks incomplete")
-        if len(re.findall(r"[A-Za-z]{3,}", en.text)) < 150:
+        if len(re.findall(r"[A-Za-z]{3,}", en.text)) < (20 if family == "home" else 150):
             errors.append(f"{en_rel}: English body text looks incomplete")
         for doc, kind in ((zh, "zh"), (en, "en")):
             expected_switch = en_rel if kind == "zh" else zh_rel
@@ -787,268 +793,23 @@ def text_patterns(
     return errors
 
 
-HOME_CHECKS_ZH: list[tuple[str, list[str]]] = [
-    ("pending release", [r"发布准备中"]),
-    ("platform", [r"iPhone与iPad", r"iOS/iPadOS17", r"原生、离线优先"]),
-    (
-        "library",
-        [
-            r"收录473则条目",
-            r"37组",
-            r"33个篇章主题",
-            r"补充语录",
-            r"2个补充语录分组",
-            r"22则补录",
-            r"8则诗词选与2则题词",
-            r"诗词选",
-            r"题词",
-            r"437则篇章条目由本项目自行编排",
-            r"并非声称复刻某一原始版本",
-            r"内容与出处校订仍在持续进行中",
-        ],
-    ),
-    (
-        "reading tools",
-        [r"每日一读", r"全库搜索", r"收藏内搜索", r"遮词背诵", r"语录日历", r"收藏"],
-    ),
-    (
-        "daily draw",
-        [
-            r"每日抽取规则清晰公开",
-            r"每个本地日可免费抽取3次",
-            r"\+5",
-            r"\+20",
-            r"消耗型补充包",
-            r"AppleStoreKit",
-            r"无订阅",
-            r"同一抽取规则",
-            r"结果可能重复",
-            r"473个候选条目中等概率选取",
-            r"排除上一张抽到的卡片",
-            r"购买前展示",
-        ],
-    ),
-    (
-        "collection & wallpapers",
-        [
-            r"卡册",
-            r"里程碑",
-            r"3:4分享海报",
-            r"4款不含二维码的锁屏壁纸",
-            r"仅添加",
-            r"不会自动更换壁纸",
-        ],
-    ),
-    (
-        "widget & reminder",
-        [
-            r"WidgetKit小组件",
-            r"中等尺寸",
-            r"默认关闭",
-            r"08:30",
-            r"仅使用本地通知",
-            r"30天滚动队列",
-            r"通知权限",
-            r"小组件状态",
-        ],
-    ),
-    (
-        "bilingual & quiet design",
-        [
-            r"简体中文与English",
-            r"语录正文保持中文",
-            r"没有广告",
-            r"没有分析统计",
-            r"第三方SDK",
-            r"不需要注册RedQuote账号",
-        ],
-    ),
-    (
-        "iCloud synced items",
-        [
-            r"iCloud同步完全可选",
-            r"同意隐私说明后",
-            r"已登录iCloud",
-            r"iCloud键值存储",
-            r"删除墓碑",
-            r"抽到的卡片次数与重复记录",
-            r"里程碑",
-            r"阅读与日历历史",
-            r"首次启动与全套收集标记",
-            r"当日免费抽取使用情况",
-            r"文字大小、卡面字体、外观、提醒时间",
-        ],
-    ),
-    (
-        "iCloud excluded items and stopping sync",
-        [
-            r"iCloud同步完全可选",
-            r"已购抽取次数余额与交易账本",
-            r"通知权限与提醒开关",
-            r"运动与健身及照片权限状态",
-            r"小组件状态",
-            r"不会重复增加或回滚",
-            r"设备快照标识符",
-            r"退出iCloud",
-            r"系统备份",
-            r"iCloud中的同步快照可能继续保留",
-            r"不提供单独删除iCloud同步数据的按钮",
-        ],
-    ),
-    (
-        "permissions",
-        [r"摇一摇", r"实时处理、不存储", r"从不读取相册", r"仅添加权限", r"不请求跟踪许可"],
-    ),
-    (
-        "privacy & contact",
-        [
-            r"开发者不运营服务器",
-            r"不含广告、分析工具或第三方SDK",
-            r"不进行跟踪，也不请求跟踪许可",
-            r"唯一的公开联系渠道是GitHubIssues",
-            r"请勿在公开Issue中填写敏感个人信息",
-        ],
-    ),
-]
-
-HOME_CHECKS_EN: list[tuple[str, list[str]]] = [
-    ("pending release", [r"in preparation"]),
-    ("platform", [r"iPhone and iPad", r"offline-first", r"iOS and iPadOS 17 and later"]),
-    (
-        "library",
-        [
-            r"473 entries across 37 groups",
-            r"33 chapter themes",
-            r"supplementary quotes",
-            r"2 groups: 4 special cards and 22 selected supplements",
-            r"8 poetry selections, and 2 inscriptions",
-            r"poetry selections",
-            r"inscriptions",
-            r"437 chapter entries are organized by this project",
-            r"not a claim of reproducing an original edition",
-            r"Content and source review is ongoing",
-        ],
-    ),
-    (
-        "reading tools",
-        [
-            r"daily quote",
-            r"full-library search",
-            r"favorites search",
-            r"masked-word recitation",
-            r"quote calendar",
-            r"favorites",
-        ],
-    ),
-    (
-        "daily draw",
-        [
-            r"daily draw follows clear, disclosed rules",
-            r"each local day includes 3 free draws",
-            r"\+5 and \+20",
-            r"consumable draw packs",
-            r"Apple StoreKit",
-            r"no subscription",
-            r"same draw rules",
-            r"results may repeat",
-            r"equal probability from 473 candidate entries",
-            r"excludes the previously drawn card",
-            r"disclosed before purchase",
-        ],
-    ),
-    (
-        "collection & wallpapers",
-        [
-            r"card album",
-            r"milestones",
-            r"3:4 share poster",
-            r"four QR-free lock-screen wallpapers",
-            r"Add-Only",
-            r"never changes your wallpaper automatically",
-        ],
-    ),
-    (
-        "widget & reminder",
-        [
-            r"medium WidgetKit widget",
-            r"off by default",
-            r"08:30",
-            r"local notifications only",
-            r"rolling 30-day queue",
-            r"notification permission",
-            r"Widget state",
-        ],
-    ),
-    (
-        "bilingual & quiet design",
-        [
-            r"Simplified Chinese and English",
-            r"quote text remains in Chinese",
-            r"no ads",
-            r"no analytics",
-            r"third-party SDKs",
-            r"no RedQuote account to register",
-        ],
-    ),
-    (
-        "iCloud synced items",
-        [
-            r"iCloud sync is entirely optional",
-            r"After you agree to the privacy notice",
-            r"signed in to iCloud",
-            r"iCloud key-value storage",
-            r"deletion tombstones",
-            r"Drawn card counts and duplicates",
-            r"Milestones",
-            r"Reading and calendar history",
-            r"First-launch and full-set flags",
-            r"Same-day free draw usage",
-            r"text size, card font, appearance, and reminder time",
-        ],
-    ),
-    (
-        "iCloud excluded items and stopping sync",
-        [
-            r"Purchased draw balance and the transaction ledger",
-            r"Notification permission and the reminder on/off switch",
-            r"Motion & Fitness and Photos permission status",
-            r"Widget state",
-            r"can never duplicate or roll back purchased draws",
-            r"per-install random device snapshot identifier",
-            r"sign out of iCloud",
-            r"system backups",
-            r"cloud snapshots may persist in iCloud",
-            r"does not provide a separate button to delete iCloud sync data",
-        ],
-    ),
-    (
-        "permissions",
-        [
-            r"shake-to-draw",
-            r"processed live, never stored",
-            r"never reads your photo library",
-            r"Add-Only access",
-            r"does not request tracking permission",
-        ],
-    ),
-    (
-        "privacy & contact",
-        [
-            r"does not operate servers",
-            r"no ads, analytics tools, tracking, or third-party SDKs",
-            r"only public contact channel",
-            r"sensitive personal information",
-        ],
-    ),
-]
-
-
 def check_home_facts(docs: dict[str, Document]) -> list[str]:
-    errors: list[str] = []
-    if "index.html" in docs:
-        errors.extend(text_patterns(docs["index.html"], "zh", HOME_CHECKS_ZH, "index.html"))
-    if "en/index.html" in docs:
-        errors.extend(text_patterns(docs["en/index.html"], "en", HOME_CHECKS_EN, "en/index.html"))
+    errors = []
+    for rel, doc in docs.items():
+        if not any(a["attrs"].get("href") == "mailto:vibesoft.dev@gmail.com" for a in doc.elements("a")):
+            errors.append(f"{rel}: missing contact email")
+    for rel in ("index.html", "en/index.html"):
+        if rel not in docs:
+            continue
+        doc = docs[rel]
+        status = "Coming soon" if rel.startswith("en/") else "敬请期待"
+        if doc.text.count(status) != 2:
+            errors.append(f"{rel}: expected two pending downloads")
+        for term in ("App Store", "HarmonyOS", "iPhone", "iPad"):
+            if term not in doc.text:
+                errors.append(f"{rel}: missing {term}")
+        if not 0 < doc.raw.find('id="downloads"') < doc.raw.find('id="features"'):
+            errors.append(f"{rel}: downloads must precede features")
     return errors
 
 
@@ -1060,8 +821,8 @@ PRIVACY_CHECKS: list[tuple[str, list[str], list[str]]] = [
     ),
     (
         "scope, no developer servers, no account, contact channel",
-        [r"开发者不运营服务器", r"没有RedQuote账号", r"GitHubIssues", r"这是开发者唯一的公开联系渠道"],
-        [r"does not operate servers", r"no RedQuote account system", r"GitHub Issues", r"only public contact channel"],
+        [r"开发者不运营服务器", r"没有RedQuote账号", r"vibesoft[.]dev@gmail[.]com", r"这是开发者唯一的公开联系渠道"],
+        [r"does not operate servers", r"no RedQuote account system", r"vibesoft[.]dev@gmail[.]com", r"only public contact channel"],
     ),
     (
         "data stored locally",
@@ -1448,29 +1209,29 @@ PRIVACY_CHECKS: list[tuple[str, list[str], list[str]]] = [
         [r"Policy changes and version", r"posted on this page with a new version number and effective date", r"material changes"],
     ),
     (
-        "contact via GitHub Issues and sensitive-information warning",
+        "contact by email and sensitive-information warning",
         [
-            r"请通过GitHubIssues联系开发者",
+            r"请来信至",
             r"这是开发者唯一的公开联系渠道",
-            r"请勿在Issue中包含敏感个人信息",
+            r"请勿在邮件中包含敏感个人信息",
             r"AppleID",
             r"邮箱地址",
             r"电话号码",
             r"订单号",
             r"付款信息",
-            r"GitHubIssues是公开页面",
+            r"vibesoft[.]dev@gmail[.]com",
             r"请直接联系Apple",
         ],
         [
-            r"contact the developer through GitHub Issues",
+            r"contact the developer by email",
             r"only public contact channel",
-            r"do not include sensitive personal information in an Issue",
+            r"do not include sensitive personal information in an email",
             r"Apple ID",
             r"email address",
             r"phone number",
             r"order number",
             r"payment information",
-            r"GitHub Issues is a public page operated by GitHub",
+            r"vibesoft[.]dev@gmail[.]com",
             r"contact Apple directly",
         ],
     ),
@@ -1678,22 +1439,22 @@ SUPPORT_CHECKS: dict[str, tuple[list[str], list[str]]] = {
     ),
     "contact": (
         [
-            r"GitHubIssues是开发者唯一的公开联系渠道",
-            r"请勿在公开Issue中发布敏感个人信息",
+            r"vibesoft[.]dev@gmail[.]com",
+            r"请勿在邮件中提供敏感个人信息",
             r"AppleID",
             r"订单号",
             r"付款信息",
-            r"GitHubIssues是公开页面",
+            r"vibesoft[.]dev@gmail[.]com",
             r"无法查询您的Apple账户、购买记录或iCloud数据",
             r"联系Apple",
         ],
         [
-            r"GitHub Issues is the developer's only public contact channel",
-            r"do not post sensitive personal information in a public Issue",
+            r"vibesoft[.]dev@gmail[.]com",
+            r"do not send sensitive personal information by email",
             r"Apple ID",
             r"order number",
             r"payment information",
-            r"GitHub Issues is a public page operated by GitHub",
+            r"vibesoft[.]dev@gmail[.]com",
             r"cannot look up your Apple account, purchase records, or iCloud data",
             r"contact Apple directly",
         ],
@@ -1957,7 +1718,7 @@ def check_placeholders_and_policy_claims() -> list[str]:
         (r"\bFIXME\b", "FIXME marker"),
         (r"lorem\s+ipsum", "lorem ipsum filler"),
         (r"\bplaceholder\b", "placeholder wording"),
-        (r"mailto:", "mailto link (no email contact is allowed)"),
+        (r"github\.com/.+?/issues|GitHub Issues", "obsolete contact channel"),
         (r"\btel:", "tel link (no phone contact is allowed)"),
         (r"apps\.apple\.com|itunes\.apple\.com", "App Store URL"),
         (r"RedQuote-iOS", "private repository reference"),
@@ -1975,6 +1736,8 @@ def check_placeholders_and_policy_claims() -> list[str]:
                 line = content.count("\n", 0, match.start()) + 1
                 errors.append(f"{rel}:{line}: {label}: '{match.group(0)}'")
         for match in re.finditer(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", content):
+            if match.group(0) == "vibesoft.dev@gmail.com":
+                continue
             errors.append(f"{rel}: possible email address found: '{match.group(0)}'")
     availability_patterns = [
         r"apps\.apple\.com",
@@ -1997,8 +1760,8 @@ def check_placeholders_and_policy_claims() -> list[str]:
                 errors.append(f"{rel}: forbidden App Store availability/download claim: {pattern}")
     # Both home pages must state the pending status.
     for rel, token, lang in (
-        ("index.html", "发布准备中", "zh"),
-        ("en/index.html", "in preparation", "en"),
+        ("index.html", "敬请期待", "zh"),
+        ("en/index.html", "Coming soon", "en"),
     ):
         path = ROOT / rel
         if not path.is_file():
@@ -2143,7 +1906,7 @@ def main() -> int:
     report(
         "HTML structure, landmarks, accessibility hooks, and inline emblems",
         structure_errors,
-        f"{len(docs)} HTML documents; one h1, skip link, landmarks, no scripts, 2 emblem SVGs each",
+        f"{len(docs)} HTML documents; one h1, skip link, landmarks, no scripts, decorative SVGs",
     )
 
     link_errors, local_count, external_count = check_links_and_assets(docs)
@@ -2164,7 +1927,7 @@ def main() -> int:
     report(
         "Home product facts and pending-release status (zh + en)",
         home_errors,
-        f"{len(HOME_CHECKS_ZH)} zh and {len(HOME_CHECKS_EN)} en fact groups verified",
+        "both platforms and contact links verified",
     )
 
     privacy_errors = check_privacy(docs)

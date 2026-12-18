@@ -1,12 +1,12 @@
 # 红宝书 / RedQuote — 官方网站
 
-Static, bilingual (Simplified Chinese + English) information site for the RedQuote (红宝书) iPhone and iPad app. It presents product facts, the privacy policy (version 2.0, effective 2026-12-17), and support FAQs.
+Static, bilingual (Simplified Chinese + English) information site for the RedQuote (红宝书) iPhone, iPad and HarmonyOS app. It presents product facts, the privacy policy (version 2.0, effective 2026-12-17), and support FAQs.
 
 - Plain HTML and one CSS file; no build step.
 - No client-side JavaScript: language switching uses static links, navigation uses anchors, and dark mode follows `prefers-color-scheme`.
-- No external fonts, images, scripts, analytics, CDNs, or third-party resources. Outbound links are limited to the public GitHub Issues page and Apple's Privacy Policy.
+- No external fonts, images, scripts, analytics, CDNs, or third-party resources. The only contact address is vibesoft.dev@gmail.com.
 - Each indexable page declares an absolute canonical URL, Open Graph / Twitter summary metadata, and absolute `hreflang` alternates on `https://redquote.github.io/`.
-- The privacy policy and support FAQ truthfully describe the first-run privacy consent gate, the exact local data inventory, accurate draw probabilities (first draw 1/473; later draws exclude the previous card and use 1/472), optional native iCloud key-value sync (after consent), device-local permission/reminder/IAP boundaries, and the fact that the app currently has no separate in-app button to delete iCloud key-value snapshots.
+- The iOS privacy policy and support FAQ truthfully describe the first-run privacy consent gate, the exact local data inventory, accurate draw probabilities (first draw 1/473; later draws exclude the previous card and use 1/472), optional native iCloud key-value sync (after consent), device-local permission/reminder/IAP boundaries, and the fact that the app currently has no separate in-app button to delete iCloud key-value snapshots.
 - App release status: **in preparation** (发布准备中). The site does not claim App Store availability.
 
 ## Files
@@ -61,7 +61,7 @@ The script is offline and uses only the Python 3 standard library. It checks:
 - GitHub Pages workflow triggers, permissions, concurrency, environment, actions, and artifact path;
 - no unfinished tokens, fabricated contact details, App Store URLs, or out-of-scope files;
 - WCAG AA contrast for the palette's text/background pairs in light and dark themes, and a visible `main:focus` indicator for skip-link navigation;
-- decorative stars are hidden from assistive technology and the inline SVG emblem appears only in the header and footer.
+- decorative stars are hidden from assistive technology and the landing pages use local inline SVGs for the emblem, platform icons and page lines.
 
 It exits with status 0 when every check passes.
 
@@ -79,6 +79,6 @@ The workflow in `.github/workflows/pages.yml` deploys the repository root with G
 - Keep both languages materially equivalent when editing.
 - Privacy policy changes must update the version and effective date in both languages and in the footer of every page. If a material change requires users to re-consent, also bump `RQPrivacyNoticeVersion` / `AppContract.privacyNoticeVersion` and the policy version/date together.
 - Keep the iCloud deletion wording accurate: the app has no release in-app cloud-delete button, so do not promise app-side deletion or claim Apple's storage controls always erase key-value snapshots.
-- The only public contact channel is GitHub Issues (`https://github.com/RedQuote/redquote.github.io/issues`). Do not add email addresses, phone numbers, mailing addresses, or forms.
+- Support and privacy inquiries go to vibesoft.dev@gmail.com.
 - Do not add App Store download links or availability claims while the release is in preparation.
 - The emblem is a simple geometric inline SVG (double gold border + star). It must appear only in the header and footer, and it is decorative (`aria-hidden="true"`).
