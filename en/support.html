@@ -103,8 +103,8 @@
               <p>You can search the full library or your favorites, and use masked-word recitation and the quote calendar alongside your daily reading.</p>
             </div>
             <div class="faq-item">
-              <h3>What is the privacy notice and consent on first launch?</h3>
-              <p>On first launch, the app shows an offline bilingual privacy notice. Only after you agree to the current version does the app load local state, record reading history, schedule local reminders, show quote text in the widget, and enable iCloud sync. If you choose not to agree, the app stays on the notice screen without recording those activities, and you can review and agree at any time. The agreed policy version is stored locally and shared with the widget, not synced through iCloud; a material policy update asks for your agreement again. You can review the privacy notice and consent status in Settings → About.</p>
+              <h3>What happens on first launch?</h3>
+              <p>The app opens Daily Quote directly and loads local data. It does not record consent on your behalf. Read the privacy policy in Settings → About. The widget can display quotes once added. To receive reminders, enable them in the app and allow notifications.</p>
             </div>
             <div class="faq-item">
               <h3>Which languages does the interface support?</h3>
@@ -118,7 +118,7 @@
           <div class="faq-list">
             <div class="faq-item">
               <h3>Is iCloud sync required? How does it work?</h3>
-              <p>No. iCloud sync is entirely optional: after you agree to the privacy notice, when you are signed in to iCloud and have not turned off iCloud for the app in system settings, the system syncs automatically and no separate account or sign-in is needed inside the app. It uses Apple's iCloud key-value storage to sync data across devices signed in to the same Apple account; the developer does not operate servers and cannot access this data.</p>
+              <p>No. iCloud sync is entirely optional: when you are signed in to iCloud and have not turned off iCloud for the app in system settings, the system syncs automatically and no separate account or sign-in is needed inside the app. It uses Apple's iCloud key-value storage to sync data across devices signed in to the same Apple account; the developer does not operate servers and cannot access this data.</p>
               <div class="mini-columns">
                 <div class="mini-panel">
                   <p class="mini-title">Synced</p>
@@ -147,7 +147,7 @@
             <div class="faq-item">
               <h3>How do I stop syncing? What happens if I uninstall the app?</h3>
               <p>In system iCloud settings you can turn off the app's iCloud switch or sign out of iCloud to stop syncing; after you stop syncing, local data remains available offline. Snapshots are stored by Apple's iCloud key-value storage under your Apple account, and the developer cannot access or delete them. The app does not provide a separate button to delete iCloud sync data, and whether Apple's iCloud storage management tools include key-value storage data depends on Apple's system implementation, so the developer cannot guarantee their deletion scope.</p>
-              <p>Uninstalling the app removes local app data (including the locally stored purchase balance and transaction ledger), though system backups may retain copies. Cloud snapshots may persist in iCloud and may be restored if you later reinstall the app, agree to the privacy notice, and meet the sync conditions.</p>
+              <p>Uninstalling the app removes local app data (including the locally stored purchase balance and transaction ledger), though system backups may retain copies. Cloud snapshots may persist in iCloud and may be restored if you later reinstall the app and meet the sync conditions.</p>
             </div>
             <div class="faq-item">
               <h3>Why can't I see my purchased draws, reminder switch, or widget on another device?</h3>
@@ -310,7 +310,7 @@
     </div>
     <div class="container footer-bottom">
       <p>© 2026 RedQuote (<span lang="zh-Hans">红宝书</span>) · Release in preparation</p>
-      <p>Privacy Policy version 2.0 · Effective 2026-12-17</p>
+      <p>Privacy Policy version 2.1 · Effective 2026-12-19</p>
     </div>
   </footer>
 </body>

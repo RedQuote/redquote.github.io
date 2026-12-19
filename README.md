@@ -1,12 +1,12 @@
 # 红宝书 / RedQuote — 官方网站
 
-Static, bilingual (Simplified Chinese + English) information site for the RedQuote (红宝书) iPhone, iPad and HarmonyOS app. It presents product facts, the privacy policy (version 2.0, effective 2026-12-17), and support FAQs.
+Static, bilingual (Simplified Chinese + English) information site for the RedQuote (红宝书) iPhone, iPad and HarmonyOS app. It presents product facts, the privacy policy (version 2.1, effective 2026-12-19), and support FAQs.
 
 - Plain HTML and one CSS file; no build step.
 - No client-side JavaScript: language switching uses static links, navigation uses anchors, and dark mode follows `prefers-color-scheme`.
 - No external fonts, images, scripts, analytics, CDNs, or third-party resources. The only contact address is vibesoft.dev@gmail.com.
 - Each indexable page declares an absolute canonical URL, Open Graph / Twitter summary metadata, and absolute `hreflang` alternates on `https://redquote.github.io/`.
-- The iOS privacy policy and support FAQ truthfully describe the first-run privacy consent gate, the exact local data inventory, accurate draw probabilities (first draw 1/473; later draws exclude the previous card and use 1/472), optional native iCloud key-value sync (after consent), device-local permission/reminder/IAP boundaries, and the fact that the app currently has no separate in-app button to delete iCloud key-value snapshots.
+- The iOS privacy policy and support FAQ truthfully describe direct launch into Daily Quote, the exact local data inventory, accurate draw probabilities (first draw 1/473; later draws exclude the previous card and use 1/472), optional native iCloud key-value sync (controlled by system settings), device-local permission/reminder/IAP boundaries, and the fact that the app currently has no separate in-app button to delete iCloud key-value snapshots.
 - App release status: **in preparation** (发布准备中). The site does not claim App Store availability.
 
 ## Files
@@ -15,8 +15,8 @@ Static, bilingual (Simplified Chinese + English) information site for the RedQuo
 | --- | --- |
 | `index.html` | Chinese home |
 | `en/index.html` | English home |
-| `privacy.html` | Chinese privacy policy (v2.0, 2026-12-17) |
-| `en/privacy.html` | English privacy policy (v2.0, 2026-12-17) |
+| `privacy.html` | Chinese privacy policy (v2.1, 2026-12-19) |
+| `en/privacy.html` | English privacy policy (v2.1, 2026-12-19) |
 | `support.html` | Chinese support and FAQ |
 | `en/support.html` | English support and FAQ |
 | `404.html` | Bilingual not-found page (root-relative paths) |
@@ -57,7 +57,7 @@ The script is offline and uses only the Python 3 standard library. It checks:
 - that every local `href`/`src` and fragment resolves, including root-relative 404 links;
 - external URLs are limited to the documented public channels; no scripts, fonts, images, iframes, forms, analytics, or CSS network imports;
 - bilingual pairs, reciprocal `hreflang` alternates, and header language switches;
-- privacy policy version/date, all 12 required sections, consent-gate / local-data-inventory / iCloud-deletion / draw-probability / rights disclosures in both languages;
+- privacy policy version/date, all 12 required sections, direct launch / local-data-inventory / iCloud-deletion / draw-probability / rights disclosures in both languages;
 - support FAQ topics, product facts on both home pages, and pending-release wording;
 - GitHub Pages workflow triggers, permissions, concurrency, environment, actions, and artifact path;
 - no unfinished tokens, fabricated contact details, App Store URLs, or out-of-scope files;

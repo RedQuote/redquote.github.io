@@ -180,10 +180,8 @@ BANNED_TAGS = {
 STAR_CHARS = "✦✧★☆"
 CJK_RE = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff]")
 
-
 def normalize_text(value: str) -> str:
     return re.sub(r"\s+", " ", value).strip()
-
 
 class SiteHTMLParser(HTMLParser):
     """HTMLParser that records elements, landmarks, IDs, and basic well-formedness."""
@@ -296,7 +294,6 @@ class SiteHTMLParser(HTMLParser):
             left = ", ".join(f"<{el['tag']}> (line {el['line']})" for el in self.stack)
             self.errors.append(f"{self.rel}: unclosed element(s): {left}")
 
-
 class Document:
     def __init__(self, path: Path, rel: str, text: str):
         self.path = path
@@ -326,7 +323,6 @@ class Document:
     def elements(self, tag: str) -> list[dict]:
         return [el for el in self.parser.elements if el["tag"] == tag]
 
-
 def iter_site_files() -> list[tuple[Path, str]]:
     files: list[tuple[Path, str]] = []
     for path in sorted(ROOT.rglob("*")):
@@ -340,7 +336,6 @@ def iter_site_files() -> list[tuple[Path, str]]:
         files.append((path, rel.as_posix()))
     return files
 
-
 def allowed_external(url: str) -> bool:
     parsed = urlsplit(url)
     if parsed.scheme != "https" or not parsed.netloc:
@@ -350,7 +345,6 @@ def allowed_external(url: str) -> bool:
     normalized = f"https://{parsed.netloc}{parsed.path.rstrip('/')}"
     return normalized in ALLOWED_EXTERNAL
 
-
 def resolve_site_url(url: str) -> str | None:
     """Map an absolute https://redquote.github.io/... URL to a site-relative page."""
     parsed = urlsplit(url)
@@ -359,7 +353,6 @@ def resolve_site_url(url: str) -> str | None:
     if parsed.query or parsed.fragment:
         return None
     return ABSOLUTE_PATH_TO_REL.get(parsed.path)
-
 
 def resolve_local_target(doc: Document, ref: str) -> tuple[str | None, str, str | None]:
     """Resolve a local href/src against the site root.
@@ -391,11 +384,9 @@ def resolve_local_target(doc: Document, ref: str) -> tuple[str | None, str, str 
         return None, fragment, f"local target does not exist: {ref}"
     return rel, fragment, None
 
-
 # ---------------------------------------------------------------------------
 # Checks
 # ---------------------------------------------------------------------------
-
 
 def check_required_files() -> list[str]:
     errors: list[str] = []
@@ -423,7 +414,6 @@ def check_required_files() -> list[str]:
     for rel in extra:
         errors.append(f"unexpected file present in site root: {rel}")
     return errors
-
 
 def check_html_structure(docs: dict[str, Document]) -> list[str]:
     errors: list[str] = []
@@ -607,7 +597,6 @@ def check_html_structure(docs: dict[str, Document]) -> list[str]:
                 errors.append(f"{rel}: inline <svg> found outside header/footer")
     return errors
 
-
 def check_links_and_assets(docs: dict[str, Document]) -> tuple[list[str], int, int]:
     errors: list[str] = []
     local_count = 0
@@ -724,7 +713,6 @@ def check_links_and_assets(docs: dict[str, Document]) -> tuple[list[str], int, i
                 errors.append(f"styles.css: missing required accessibility/theme rule: {required}")
     return errors, local_count, external_count
 
-
 def check_bilingual(docs: dict[str, Document]) -> list[str]:
     errors: list[str] = []
     for family, pair in PAIR_PAGES.items():
@@ -790,7 +778,6 @@ def check_bilingual(docs: dict[str, Document]) -> list[str]:
                     errors.append(f"{doc.rel}: language switch lang must be {expected_switch_lang}")
     return errors
 
-
 def text_patterns(
     doc: Document, lang: str, checks: list[tuple[str, list[str]]], prefix: str
 ) -> list[str]:
@@ -802,7 +789,6 @@ def text_patterns(
             if not re.search(pattern, haystack, flags):
                 errors.append(f"{prefix}: missing {label} disclosure (pattern: {pattern})")
     return errors
-
 
 def check_home_facts(docs: dict[str, Document]) -> list[str]:
     errors = []
@@ -823,12 +809,11 @@ def check_home_facts(docs: dict[str, Document]) -> list[str]:
             errors.append(f"{rel}: downloads must precede features")
     return errors
 
-
 PRIVACY_CHECKS: list[tuple[str, list[str], list[str]]] = [
     (
         "version and effective date",
-        [r"本隐私政策（版本2\.0，生效日期2026-12-17）", r"当前版本为2\.0，生效日期为2026-12-17"],
-        [r"Privacy Policy \(Version 2\.0, effective 2026-12-17\)", r"The current version is 2\.0, effective 2026-12-17"],
+        [r"本隐私政策（版本2\.1，生效日期2026-12-19）", r"当前版本为2\.1，生效日期为2026-12-19"],
+        [r"Privacy Policy \(Version 2\.1, effective 2026-12-19\)", r"The current version is 2\.1, effective 2026-12-19"],
     ),
     (
         "scope, no developer servers, no account, contact channel",
@@ -840,7 +825,7 @@ PRIVACY_CHECKS: list[tuple[str, list[str], list[str]]] = [
         [
             r"本机存储的数据",
             r"保存在您的设备本地",
-            r"隐私同意版本",
+
             r"上次抽到的语录标识",
             r"同步时钟与设备快照标识符",
             r"本地提醒队列",
@@ -853,7 +838,7 @@ PRIVACY_CHECKS: list[tuple[str, list[str], list[str]]] = [
         [
             r"Data stored locally",
             r"stored locally on your device",
-            r"Privacy consent version",
+
             r"last drawn quote identifier",
             r"sync clocks",
             r"device snapshot identifier",
@@ -865,27 +850,10 @@ PRIVACY_CHECKS: list[tuple[str, list[str], list[str]]] = [
         ],
     ),
     (
-        "privacy consent gate and local consent record",
-        [
-            r"首次启动时，应用会先展示离线可读的双语隐私说明",
-            r"只有您选择同意当前版本后",
-            r"不会加载用户状态文件",
-            r"不会记录阅读历史",
-            r"不会在小组件展示语录正文",
-            r"不会读写iCloud同步快照",
-            r"隐私同意版本仅保存在本地，不参与iCloud同步",
-            r"重新请求您的同意",
-        ],
-        [
-            r"On first launch, the App shows an offline bilingual privacy notice",
-            r"Only after you agree to the current version",
-            r"does not load the user state file",
-            r"does not load the local state file|record reading history or today's view",
-            r"show quote text in the widget",
-            r"does not load the user state file, record reading history or today's view, schedule daily reminders, show quote text in the widget, or read or write iCloud sync snapshots",
-            r"privacy consent version is stored locally only and is not synced through iCloud",
-            r"asks for your agreement again",
-        ],
+        "direct launch and optional features",
+        [r"首次启动直接进入每日一语", r"不会代您记录同意", r"小组件可展示语录正文", r"主动开启并允许通知"],
+        [r"opens Daily Quote directly", r"record consent on your behalf", r"widget, it can display quote text", r"require notification permission"],
+
     ),
     (
         "optional iCloud sync processed by Apple",
@@ -985,12 +953,12 @@ PRIVACY_CHECKS: list[tuple[str, list[str], list[str]]] = [
         [
             r"卸载本应用会移除本机数据（受系统备份影响）",
             r"iCloud中的同步快照可能继续保留",
-            r"重新安装、同意隐私说明且满足同步条件",
+            r"重新安装且满足同步条件",
         ],
         [
             r"Uninstalling the App removes local app data \(subject to system backups\)",
             r"cloud snapshots may persist in iCloud",
-            r"reinstall the App, agree to the privacy notice, and meet the sync conditions",
+            r"reinstall the App and meet the sync conditions",
         ],
     ),
     (
@@ -1248,7 +1216,6 @@ PRIVACY_CHECKS: list[tuple[str, list[str], list[str]]] = [
     ),
 ]
 
-
 SUPPORT_CHECKS: dict[str, tuple[list[str], list[str]]] = {
     "offline": (
         [
@@ -1256,10 +1223,8 @@ SUPPORT_CHECKS: dict[str, tuple[list[str], list[str]]] = {
             r"离线优先",
             r"收录473则条目",
             r"37组",
-            r"首次启动时的隐私说明与同意是什么",
-            r"离线可读的双语隐私说明",
-            r"只有您选择同意当前版本后",
-            r"不参与iCloud同步",
+            r"首次启动会发生什么", r"直接进入每日一语并加载本地数据", r"不会代您记录同意",
+
             r"437则篇章条目由本项目自行编排",
             r"并非声称复刻某一原始版本",
             r"内容与出处校订仍在持续进行中",
@@ -1273,10 +1238,8 @@ SUPPORT_CHECKS: dict[str, tuple[list[str], list[str]]] = {
             r"work without a network connection",
             r"offline-first",
             r"473 entries across 37 groups",
-            r"privacy notice and consent on first launch",
-            r"offline bilingual privacy notice",
-            r"Only after you agree to the current version",
-            r"not synced through iCloud",
+            r"What happens on first launch", r"opens Daily Quote directly and loads local data", r"does not record consent on your behalf",
+
             r"437 chapter entries are organized by this project",
             r"not a claim of reproducing an original edition",
             r"Content and source review is ongoing",
@@ -1291,7 +1254,7 @@ SUPPORT_CHECKS: dict[str, tuple[list[str], list[str]]] = {
         [
             r"iCloud同步是必需的吗",
             r"iCloud同步完全可选",
-            r"同意隐私说明后",
+            r"当您已登录iCloud",
             r"已登录iCloud",
             r"iCloud键值存储",
             r"删除墓碑",
@@ -1307,11 +1270,11 @@ SUPPORT_CHECKS: dict[str, tuple[list[str], list[str]]] = {
             r"系统备份可能保留副本",
             r"iCloud中的同步快照可能继续保留",
             r"本应用不提供单独删除iCloud同步数据的按钮",
-            r"重新安装、同意隐私说明且满足同步条件后恢复",
+            r"重新安装且满足同步条件后恢复",
         ],
         [
             r"iCloud sync is entirely optional",
-            r"after you agree to the privacy notice",
+            r"when you are signed in to iCloud",
             r"signed in to iCloud",
             r"iCloud key-value storage",
             r"deletion tombstones",
@@ -1327,7 +1290,7 @@ SUPPORT_CHECKS: dict[str, tuple[list[str], list[str]]] = {
             r"system backups",
             r"Cloud snapshots may persist in iCloud",
             r"does not provide a separate button to delete iCloud sync data",
-            r"reinstall the app, agree to the privacy notice, and meet the sync conditions",
+            r"reinstall the app and meet the sync conditions",
         ],
     ),
     "purchases": (
@@ -1472,7 +1435,6 @@ SUPPORT_CHECKS: dict[str, tuple[list[str], list[str]]] = {
     ),
 }
 
-
 def check_doc_indexes(
     doc: Document, required_ids: list[str], expected_kind: str
 ) -> list[str]:
@@ -1509,7 +1471,6 @@ def check_doc_indexes(
             errors.append(f"{doc.rel}: expected {len(SUPPORT_IDS)} FAQ sections, found {len(sections)}")
     return errors
 
-
 def check_privacy(docs: dict[str, Document]) -> list[str]:
     errors: list[str] = []
     for rel, lang in (("privacy.html", "zh"), ("en/privacy.html", "en")):
@@ -1525,14 +1486,13 @@ def check_privacy(docs: dict[str, Document]) -> list[str]:
             for pattern in patterns:
                 if not re.search(pattern, haystack, flags):
                     errors.append(f"{rel}: missing {label} disclosure (pattern: {pattern})")
-        if not (ROOT / rel).read_text(encoding="utf-8").count("2026-12-17"):
-            errors.append(f"{rel}: effective date 2026-12-17 not present")
-        if not any(el["attrs"].get("datetime") == "2026-12-17" for el in doc.elements("time")):
-            errors.append(f"{rel}: missing <time datetime=\"2026-12-17\">")
+        if not (ROOT / rel).read_text(encoding="utf-8").count("2026-12-19"):
+            errors.append(f"{rel}: effective date 2026-12-19 not present")
+        if not any(el["attrs"].get("datetime") == "2026-12-19" for el in doc.elements("time")):
+            errors.append(f"{rel}: missing <time datetime=\"2026-12-19\">")
         if "support.html" not in doc.raw and "../support.html" not in doc.raw:
             errors.append(f"{rel}: missing link to support page")
     return errors
-
 
 def check_support(docs: dict[str, Document]) -> list[str]:
     errors: list[str] = []
@@ -1557,7 +1517,6 @@ def check_support(docs: dict[str, Document]) -> list[str]:
             errors.append(f"{rel}: missing pending-release note")
     return errors
 
-
 def top_level_block(text: str, key: str) -> str | None:
     lines = text.splitlines()
     start = None
@@ -1573,7 +1532,6 @@ def top_level_block(text: str, key: str) -> str | None:
             break
         block.append(line)
     return "\n".join(block)
-
 
 def check_workflow() -> list[str]:
     errors: list[str] = []
@@ -1709,7 +1667,6 @@ def check_workflow() -> list[str]:
             errors.append(f"workflow: YAML syntax error: {exc}")
     return errors
 
-
 def check_placeholders_and_policy_claims() -> list[str]:
     errors: list[str] = []
     scanned_suffixes = {".html", ".css", ".md", ".yml", ".yaml", ".js", ".mjs", ".json"}
@@ -1783,7 +1740,6 @@ def check_placeholders_and_policy_claims() -> list[str]:
         if needle not in haystack:
             errors.append(f"{rel}: missing pending-release statement")
     return errors
-
 
 def check_contrast() -> tuple[list[str], int, int, str]:
     errors: list[str] = []
@@ -1883,7 +1839,6 @@ def check_contrast() -> tuple[list[str], int, int, str]:
                 )
     return errors, len(aa_pairs) * 2, len(non_text_pairs) * 2, f"min text contrast {minimum:.2f}:1"
 
-
 def main() -> int:
     print("红宝书 / RedQuote — offline website checks")
     print(f"Site root: {ROOT}")
@@ -1943,7 +1898,7 @@ def main() -> int:
 
     privacy_errors = check_privacy(docs)
     report(
-        "Privacy policy version 2.0 / 2026-12-17 and required disclosures (zh + en)",
+        "Privacy policy version 2.1 / 2026-12-19 and required disclosures (zh + en)",
         privacy_errors,
         f"{len(PRIVACY_CHECKS)} disclosure groups + 12 sections in each language",
     )
@@ -1985,7 +1940,6 @@ def main() -> int:
     for path, rel in iter_site_files():
         print(f"  - {rel} ({path.stat().st_size} bytes)")
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())
