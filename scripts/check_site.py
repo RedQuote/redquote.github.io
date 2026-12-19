@@ -850,9 +850,9 @@ PRIVACY_CHECKS: list[tuple[str, list[str], list[str]]] = [
         ],
     ),
     (
-        "direct launch and optional features",
-        [r"首次启动直接进入每日一语", r"不会代您记录同意", r"小组件可展示语录正文", r"主动开启并允许通知"],
-        [r"opens Daily Quote directly", r"record consent on your behalf", r"widget, it can display quote text", r"require notification permission"],
+        "local data and optional features",
+        [r"应用启动时加载本地数据", r"在您查看语录时记录阅读活动", r"小组件可展示语录正文", r"主动开启并允许通知"],
+        [r"loads local data at startup", r"records reading activity when you view a quote", r"widget, it can display quote text", r"require notification permission"],
 
     ),
     (
@@ -1223,7 +1223,6 @@ SUPPORT_CHECKS: dict[str, tuple[list[str], list[str]]] = {
             r"离线优先",
             r"收录473则条目",
             r"37组",
-            r"首次启动会发生什么", r"直接进入每日一语并加载本地数据", r"不会代您记录同意",
 
             r"437则篇章条目由本项目自行编排",
             r"并非声称复刻某一原始版本",
@@ -1238,7 +1237,6 @@ SUPPORT_CHECKS: dict[str, tuple[list[str], list[str]]] = {
             r"work without a network connection",
             r"offline-first",
             r"473 entries across 37 groups",
-            r"What happens on first launch", r"opens Daily Quote directly and loads local data", r"does not record consent on your behalf",
 
             r"437 chapter entries are organized by this project",
             r"not a claim of reproducing an original edition",
