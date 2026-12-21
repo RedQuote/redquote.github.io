@@ -13,6 +13,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -39,6 +40,8 @@ REQUIRED_FILES = [
     "en/support.html",
     "styles.css",
     "404.html",
+    "robots.txt",
+    "sitemap.xml",
     ".nojekyll",
     ".github/workflows/pages.yml",
     "README.md",
@@ -200,6 +203,9 @@ class SiteHTMLParser(HTMLParser):
         self._heading_level: str | None = None
         self._heading_parts: list[str] = []
         self._heading_line = 0
+        self.json_ld_blocks: list[tuple[int, str]] = []
+        self._json_ld_line: int | None = None
+        self._json_ld_parts: list[str] = []
 
     def _where(self) -> str:
         line, _col = self.getpos()
@@ -237,6 +243,9 @@ class SiteHTMLParser(HTMLParser):
             self._record(tag, clean, line)
             return
         element = self._record(tag, clean, line)
+        if tag == "script" and clean == {"type": "application/ld+json"}:
+            self._json_ld_line = line
+            self._json_ld_parts = []
         self.stack.append(element)
 
     def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
@@ -255,6 +264,10 @@ class SiteHTMLParser(HTMLParser):
             self.headings.append((tag, normalize_text(" ".join(self._heading_parts))))
             self._heading_level = None
             self._heading_parts = []
+        if tag == "script" and self._json_ld_line is not None:
+            self.json_ld_blocks.append((self._json_ld_line, "".join(self._json_ld_parts).strip()))
+            self._json_ld_line = None
+            self._json_ld_parts = []
         if not self.stack:
             self.errors.append(f"{self.rel}:{line}: unexpected closing tag </{tag}>")
             return
@@ -273,6 +286,9 @@ class SiteHTMLParser(HTMLParser):
         self.errors.append(f"{self.rel}:{line}: stray closing tag </{tag}>")
 
     def handle_data(self, data: str) -> None:
+        if self._json_ld_line is not None:
+            self._json_ld_parts.append(data)
+            return
         if any(ch in data for ch in STAR_CHARS):
             self.star_count += sum(data.count(ch) for ch in STAR_CHARS)
             hidden = any(el["attrs"].get("aria-hidden") == "true" for el in self.stack)
@@ -505,8 +521,14 @@ def check_html_structure(docs: dict[str, Document]) -> list[str]:
                 errors.append(f"{rel}:{link['line']}: unexpected <link rel=\"{attrs.get('rel', '')}\">")
         if len(stylesheets) != 1:
             errors.append(f"{rel}: expected exactly one stylesheet link, found {len(stylesheets)}")
-        # Forbidden tags/assets
+        # Forbidden tags/assets (allow declarative JSON-LD <script type="application/ld+json"> only)
         for el in doc.parser.elements:
+            if el["tag"] == "script":
+                if el["attrs"] != {"type": "application/ld+json"}:
+                    errors.append(
+                        f"{rel}:{el['line']}: forbidden <script> tag (only pure declarative type=\"application/ld+json\" is allowed)"
+                    )
+                continue
             if el["tag"] in BANNED_TAGS:
                 errors.append(f"{rel}:{el['line']}: forbidden tag <{el['tag']}> (site must stay script-free and asset-free)")
             if el["tag"] == "link":
@@ -1665,9 +1687,135 @@ def check_workflow() -> list[str]:
             errors.append(f"workflow: YAML syntax error: {exc}")
     return errors
 
+def check_seo(docs: dict[str, Document]) -> list[str]:
+    errors: list[str] = []
+    # robots.txt
+    robots_path = ROOT / "robots.txt"
+    if not robots_path.is_file():
+        errors.append("missing robots.txt")
+    else:
+        robots = robots_path.read_text(encoding="utf-8")
+        if "User-agent: *" not in robots or "Allow: /" not in robots:
+            errors.append("robots.txt: must include 'User-agent: *' and 'Allow: /'")
+        if f"Sitemap: {SITE_ORIGIN}/sitemap.xml" not in robots:
+            errors.append(f"robots.txt: must declare Sitemap: {SITE_ORIGIN}/sitemap.xml")
+
+    # sitemap.xml
+    sitemap_path = ROOT / "sitemap.xml"
+    if not sitemap_path.is_file():
+        errors.append("missing sitemap.xml")
+    else:
+        try:
+            root_el = ET.fromstring(sitemap_path.read_text(encoding="utf-8"))
+        except ET.ParseError as exc:
+            errors.append(f"sitemap.xml: invalid XML: {exc}")
+        else:
+            ns_sm = "http://www.sitemaps.org/schemas/sitemap/0.9"
+            ns_xhtml = "http://www.w3.org/1999/xhtml"
+            seen_locs: list[str] = []
+            for url_el in root_el.findall(f"{{{ns_sm}}}url"):
+                loc_el = url_el.find(f"{{{ns_sm}}}loc")
+                lastmod_el = url_el.find(f"{{{ns_sm}}}lastmod")
+                loc = (loc_el.text or "").strip() if loc_el is not None else ""
+                seen_locs.append(loc)
+                if lastmod_el is None or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", (lastmod_el.text or "").strip()):
+                    errors.append(f"sitemap.xml: invalid or missing <lastmod> for {loc or '(empty loc)'}")
+                rel = resolve_site_url(loc)
+                if rel is None:
+                    errors.append(f"sitemap.xml: loc must be a canonical {SITE_ORIGIN} URL: {loc}")
+                    continue
+                pair = next((p for p in PAIR_PAGES.values() if rel in p.values()), None)
+                if pair is not None:
+                    links = {
+                        link.attrib.get("hreflang", ""): link.attrib.get("href", "")
+                        for link in url_el.findall(f"{{{ns_xhtml}}}link")
+                        if link.attrib.get("rel") == "alternate"
+                    }
+                    expected_links = {
+                        "zh-Hans": CANONICAL_URLS[pair["zh"]],
+                        "en": CANONICAL_URLS[pair["en"]],
+                        "x-default": CANONICAL_URLS[pair["zh"]],
+                    }
+                    if links != expected_links:
+                        errors.append(f"sitemap.xml: hreflang alternates mismatch for {loc}")
+            expected_locs = set(CANONICAL_URLS.values())
+            if set(seen_locs) != expected_locs or len(seen_locs) != len(expected_locs):
+                errors.append(
+                    f"sitemap.xml: expected exact canonical URLs {sorted(expected_locs)}, found {sorted(seen_locs)}"
+                )
+
+    # Indexable page meta + JSON-LD checks
+    for rel, canonical in CANONICAL_URLS.items():
+        doc = docs.get(rel)
+        if doc is None:
+            continue
+        metas = {
+            el["attrs"].get("name", ""): el["attrs"].get("content", "")
+            for el in doc.elements("meta")
+            if "name" in el["attrs"]
+        }
+        robots_meta = metas.get("robots", "")
+        if "index" not in robots_meta or "follow" not in robots_meta or "noindex" in robots_meta:
+            errors.append(f"{rel}: missing index, follow robots meta")
+        if not metas.get("keywords", "").strip():
+            errors.append(f"{rel}: missing non-empty keywords meta")
+        if not metas.get("author", "").strip():
+            errors.append(f"{rel}: missing non-empty author meta")
+        if not doc.parser.json_ld_blocks:
+            errors.append(f"{rel}: missing declarative JSON-LD structured data")
+            continue
+        graph_types: set[str] = set()
+        faq_questions: list[str] = []
+        for line, raw_json in doc.parser.json_ld_blocks:
+            try:
+                payload = json.loads(raw_json)
+            except ValueError as exc:
+                errors.append(f"{rel}:{line}: invalid JSON-LD: {exc}")
+                continue
+            if not isinstance(payload, dict) or payload.get("@context") != "https://schema.org":
+                errors.append(f"{rel}:{line}: JSON-LD must declare @context https://schema.org")
+                continue
+            items = payload.get("@graph") if isinstance(payload.get("@graph"), list) else [payload]
+            for item in items:
+                if not isinstance(item, dict):
+                    continue
+                item_type = item.get("@type")
+                if isinstance(item_type, str):
+                    graph_types.add(item_type)
+                if item_type == "FAQPage":
+                    for qa in item.get("mainEntity", []):
+                        if isinstance(qa, dict) and qa.get("@type") == "Question":
+                            name = str(qa.get("name", "")).strip()
+                            ans = qa.get("acceptedAnswer", {})
+                            ans_text = str(ans.get("text", "")).strip() if isinstance(ans, dict) else ""
+                            if not name or not ans_text:
+                                errors.append(f"{rel}:{line}: FAQPage Question missing name or answer text")
+                            else:
+                                faq_questions.append(name)
+        if rel in ("index.html", "en/index.html"):
+            for req_type in ("Organization", "WebSite", "SoftwareApplication"):
+                if req_type not in graph_types:
+                    errors.append(f"{rel}: JSON-LD missing {req_type}")
+        elif rel in ("support.html", "en/support.html"):
+            for req_type in ("BreadcrumbList", "FAQPage"):
+                if req_type not in graph_types:
+                    errors.append(f"{rel}: JSON-LD missing {req_type}")
+            visible_h3s = {text for level, text in doc.parser.headings if level == "h3"}
+            if not faq_questions:
+                errors.append(f"{rel}: FAQPage JSON-LD has no questions")
+            for question in faq_questions:
+                if question not in visible_h3s:
+                    errors.append(f"{rel}: FAQPage question not found in visible <h3> headings: {question}")
+        elif rel in ("privacy.html", "en/privacy.html"):
+            for req_type in ("BreadcrumbList", "WebPage"):
+                if req_type not in graph_types:
+                    errors.append(f"{rel}: JSON-LD missing {req_type}")
+    return errors
+
+
 def check_placeholders_and_policy_claims() -> list[str]:
     errors: list[str] = []
-    scanned_suffixes = {".html", ".css", ".md", ".yml", ".yaml", ".js", ".mjs", ".json"}
+    scanned_suffixes = {".html", ".css", ".md", ".yml", ".yaml", ".js", ".mjs", ".json", ".xml", ".txt"}
     scans: list[tuple[str, str]] = []
     for path, rel in iter_site_files():
         if rel == "scripts/check_site.py":
@@ -1885,6 +2033,13 @@ def main() -> int:
         "Bilingual pairs, lang attributes, hreflang alternates, and language switches",
         bilingual_errors,
         "3 pairs + bilingual 404 checked",
+    )
+
+    seo_errors = check_seo(docs)
+    report(
+        "SEO metadata, robots.txt, sitemap.xml, and declarative JSON-LD",
+        seo_errors,
+        f"{len(CANONICAL_URLS)} canonical pages + robots.txt + bilingual sitemap.xml verified",
     )
 
     home_errors = check_home_facts(docs)

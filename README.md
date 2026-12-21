@@ -3,9 +3,9 @@
 Static, bilingual (Simplified Chinese + English) information site for the RedQuote (红宝书) iPhone, iPad and HarmonyOS app. It presents product facts, the privacy policy (version 2.1, effective 2026-12-19), and support FAQs.
 
 - Plain HTML and one CSS file; no build step.
-- No client-side JavaScript: language switching uses static links, navigation uses anchors, and dark mode follows `prefers-color-scheme`.
+- No client-side JavaScript: language switching uses static links, navigation uses anchors, and dark mode follows `prefers-color-scheme`. Only declarative `<script type="application/ld+json">` structured data is used for search engines.
 - No external fonts, images, scripts, analytics, CDNs, or third-party resources. The only contact address is vibesoft.dev@gmail.com.
-- Each indexable page declares an absolute canonical URL, Open Graph / Twitter summary metadata, and absolute `hreflang` alternates on `https://redquote.github.io/`.
+- Each indexable page declares an absolute canonical URL, `robots` / `keywords` / `author` metadata, Open Graph / Twitter summary metadata, declarative JSON-LD structured data (`SoftwareApplication`, `FAQPage`, `BreadcrumbList`), and absolute `hreflang` alternates on `https://redquote.github.io/`, accompanied by `robots.txt` and a bilingual `sitemap.xml`.
 - The iOS privacy policy and support FAQ truthfully describe the exact local data inventory, accurate draw probabilities (first draw 1/473; later draws exclude the previous card and use 1/472), optional native iCloud key-value sync (controlled by system settings), device-local permission/reminder/IAP boundaries, and the fact that the app currently has no separate in-app button to delete iCloud key-value snapshots.
 - App release status: **in preparation** (发布准备中). The site does not claim App Store availability.
 
@@ -20,6 +20,8 @@ Static, bilingual (Simplified Chinese + English) information site for the RedQuo
 | `support.html` | Chinese support and FAQ |
 | `en/support.html` | English support and FAQ |
 | `404.html` | Bilingual not-found page (root-relative paths) |
+| `robots.txt` | Crawler directives and sitemap declaration |
+| `sitemap.xml` | Bilingual sitemap with `xhtml:link` `hreflang` alternates |
 | `styles.css` | Shared design system, responsive layout, light/dark themes |
 | `.well-known/apple-app-site-association` | iOS Universal Links for the exact root path only. Keep privacy, support and language pages on the web. |
 | `.nojekyll` | Tells GitHub Pages to serve files as-is |
@@ -52,8 +54,8 @@ python3 scripts/check_site.py
 
 The script is offline and uses only the Python 3 standard library. It checks:
 
-- an exact allowlist of the 12 expected site files (no extra environment, source, or credential files), HTML tag balance, one `h1` per page, `lang` attributes, landmarks, and skip links;
-- canonical links, Open Graph / Twitter metadata, and absolute `hreflang` alternates;
+- an exact allowlist of the 15 expected site files (no extra environment, source, or credential files), HTML tag balance, one `h1` per page, `lang` attributes, landmarks, and skip links;
+- canonical links, `robots.txt`, bilingual `sitemap.xml`, `robots` / `keywords` / `author` meta tags, declarative JSON-LD structured data, Open Graph / Twitter metadata, and absolute `hreflang` alternates;
 - that every local `href`/`src` and fragment resolves, including root-relative 404 links;
 - external URLs are limited to the documented public channels; no scripts, fonts, images, iframes, forms, analytics, or CSS network imports;
 - bilingual pairs, reciprocal `hreflang` alternates, and header language switches;

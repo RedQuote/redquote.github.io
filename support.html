@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>支持与常见问题 · 红宝书 RedQuote</title>
   <meta name="description" content="红宝书 RedQuote 支持与常见问题：离线阅读、iCloud 同步与停止、购买与重复抽取、提醒与通知权限、小组件、壁纸保存、出处链接，以及通过邮件反馈问题。">
+  <meta name="keywords" content="红宝书,星火集,RedQuote,使用帮助,常见问题,FAQ,离线阅读,iCloud同步,每日提醒,桌面小组件,锁屏壁纸,摇一摇抽卡">
+  <meta name="author" content="VibeSoft">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#F8F1E3" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#15110E" media="(prefers-color-scheme: dark)">
@@ -23,6 +26,165 @@
   <link rel="alternate" hreflang="zh-Hans" href="https://redquote.github.io/support.html">
   <link rel="alternate" hreflang="en" href="https://redquote.github.io/en/support.html">
   <link rel="alternate" hreflang="x-default" href="https://redquote.github.io/support.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "红宝书 RedQuote",
+            "item": "https://redquote.github.io/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "支持与常见问题",
+            "item": "https://redquote.github.io/support.html"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "url": "https://redquote.github.io/support.html",
+        "inLanguage": "zh-Hans",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "没有网络时可以使用哪些功能？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "红宝书是离线优先的原生应用，核心内容随应用提供。没有网络时，您可以阅读每日一读、在全库或收藏中搜索、使用遮词背诵、查看语录日历、管理收藏、进行每日抽取，并查看卡册与里程碑。iCloud 同步需要使用 Apple 的 iCloud 服务，购买补充包需要连接 Apple StoreKit，点按出处链接则需要网络与系统浏览器。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "收录了哪些内容？是否等同于某一原始版本？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "应用收录 473 则条目，分为 37 组：33 个篇章主题、2 个补充语录分组（4 则特别卡与 22 则补录）、8 则诗词选与 2 则题词。其中 437 则篇章条目由本项目自行编排，并非声称复刻某一原始版本；内容与出处校订仍在持续进行中。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "界面支持哪些语言？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "界面提供简体中文与 English 两种语言，语录正文保持中文。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "iCloud 同步是必需的吗？它是如何工作的？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不是必需的。iCloud 同步完全可选：当您已登录 iCloud 且未在系统设置中关闭本应用的 iCloud 时，系统会自动同步，应用内没有单独的账号或注册步骤。它使用 Apple 的 iCloud 键值存储，在您使用同一 Apple 账户的设备之间同步数据；开发者不运营服务器，也无法访问这些数据。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "如何停止同步？卸载应用后会怎样？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "您可以在系统设置的 iCloud 中关闭本应用的 iCloud 开关或退出 iCloud 登录，以停止同步；停止同步后，本机数据仍可离线使用。本应用不提供单独删除 iCloud 同步数据的按钮。卸载应用会移除本机数据（受系统备份影响），iCloud 中的同步快照可能继续保留，并在重新安装且满足同步条件后恢复。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "为什么另一台设备上看不到已购次数、提醒开关或小组件？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "已购抽取次数余额与交易账本只保存在购买设备本机，不会同步，也无法在其他设备上恢复。通知权限、提醒开关、运动与健身及照片权限、小组件状态同样不参与同步；提醒时间属于偏好设置，会随 iCloud 同步。权限和提醒开关需要在每台设备上分别设置。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "免费抽取和补充包分别是什么规则？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "每个本地日有 3 次免费抽取机会，可选 +5 或 +20 次的消耗型补充包，通过 Apple StoreKit 购买，无订阅。首次抽取在 473 个候选条目中等概率选取（每张 1/473）；之后每次抽取先排除上一张抽到的卡片，再从其余 472 个候选条目中等概率选取（每张 1/472），结果可能重复。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "购买后次数没有增加怎么办？可以“恢复购买”吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "所有付款均由 Apple 处理。已购抽取次数属于消耗型项目，不可转让，不参与 iCloud 同步，不能在其他设备上恢复。如果 App Store 显示购买已完成但次数没有出现，请确认网络正常并重新启动应用；账单、退款或支付方式问题请直接联系 Apple。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "为什么会抽到重复的卡片？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "抽取结果可能重复。首次抽取在 473 个候选条目中等概率选择；之后每次先排除上一张抽到的卡片，再从其余 472 个候选条目中等概率选择，因此仍可能抽到之前出现过的卡片。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "每日提醒默认开启吗？如何工作？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "本地每日提醒默认关闭，默认时间为 08:30，可在应用偏好设置中调整提醒时间。提醒仅使用本地通知，不使用远程推送，并采用 30 天滚动队列。提醒开关与通知权限不参与 iCloud 同步，需要在每台设备上分别开启。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "没有收到提醒怎么办？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "请依次检查：系统设置中是否允许红宝书发送通知；应用内的每日提醒开关是否已开启；是否处于专注模式或勿扰模式；提醒时间是否设置正确。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "应用会请求哪些权限？摇一摇用的是什么？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "应用仅按功能使用通知（可选，用于本地每日提醒）、运动与健身（仅在每日抽取页前台读取加速度数据用于摇一摇抽卡，实时处理且不存储）以及照片“仅添加”（用于保存 3:4 分享海报与 4 款锁屏壁纸，从不读取相册）。不请求相机、定位、通讯录、健康数据或跟踪权限。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "如何添加红宝书小组件？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "应用提供中等尺寸的 WidgetKit 小组件。请长按主屏幕后选择“编辑”或“添加小组件”，选择红宝书的中等尺寸小组件并放到主屏幕。小组件状态不参与 iCloud 同步，需要在每台设备上分别添加。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "如何保存 3:4 分享海报和锁屏壁纸？应用会自动更换壁纸吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "应用提供 3:4 分享海报与 4 款不含二维码的锁屏壁纸，通过照片“仅添加”权限保存到相册，不会读取您的相册内容，也不会自动更改壁纸。保存后请在系统相册或系统壁纸设置中手动设为壁纸。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "点按出处链接会发生什么？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "出处链接只有在您点按时才会在系统浏览器中打开，应用不会在后台自动打开这些链接，不内置浏览器，不上传日志，也不加载远程文章或第三方内容。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "如何删除数据或注销账号？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "本应用没有 RedQuote 账号，也没有可由开发者删除的服务器端数据，因此不存在账号注销。若要删除本机数据，请卸载应用；若要停止 iCloud 同步，可在系统设置的 iCloud 中关闭本应用的 iCloud 开关或退出 iCloud 登录。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">跳到主要内容</a>

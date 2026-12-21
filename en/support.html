@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Support &amp; FAQ · RedQuote (红宝书)</title>
   <meta name="description" content="RedQuote (红宝书) support and FAQ: offline reading, iCloud sync and how to stop it, purchases and duplicate draws, reminders and permissions, widget, saving wallpapers, source links, and reporting an issue by email.">
+  <meta name="keywords" content="RedQuote,support,FAQ,offline reading,iCloud sync,daily reminder,WidgetKit,lock-screen wallpapers,shake-to-draw,iOS,iPadOS">
+  <meta name="author" content="VibeSoft">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#F8F1E3" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#15110E" media="(prefers-color-scheme: dark)">
@@ -23,6 +26,165 @@
   <link rel="alternate" hreflang="zh-Hans" href="https://redquote.github.io/support.html">
   <link rel="alternate" hreflang="en" href="https://redquote.github.io/en/support.html">
   <link rel="alternate" hreflang="x-default" href="https://redquote.github.io/support.html">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "RedQuote",
+            "item": "https://redquote.github.io/en/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Support & FAQ",
+            "item": "https://redquote.github.io/en/support.html"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "url": "https://redquote.github.io/en/support.html",
+        "inLanguage": "en",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which features work without a network connection?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "RedQuote is a native, offline-first app with its core content bundled. Without a network connection, you can read the daily quote, search the full library or your favorites, use masked-word recitation, view the quote calendar, manage favorites, take daily draws, and view your card album and milestones."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What content is included? Is it the same as an original edition?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The app includes 473 entries across 37 groups: 33 chapter themes, supplementary quotes (4 special cards and 22 selected supplements), 8 poetry selections, and 2 inscriptions. The 437 chapter entries are organized by this project; this is not a claim of reproducing an original edition. Content and source review is ongoing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which languages does the interface support?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The interface is available in Simplified Chinese and English; the quote text remains in Chinese."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is iCloud sync required? How does it work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. iCloud sync is entirely optional: when you are signed in to iCloud and have not turned off iCloud for the app in system settings, the system syncs automatically using Apple's iCloud key-value storage. The developer does not operate servers and cannot access this data."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I stop syncing? What happens if I uninstall the app?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In system iCloud settings you can turn off the app's iCloud switch or sign out of iCloud to stop syncing; local data remains available offline. The app does not provide a separate button to delete iCloud sync data. Uninstalling removes local app data (subject to system backups), while cloud snapshots may persist in iCloud."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why can't I see my purchased draws, reminder switch, or widget on another device?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Purchased draw balance and the transaction ledger stay only on the device where they were purchased and are not synced. Notification permission, the reminder switch, Motion & Fitness and Photos permissions, and widget state are also not synced and must be set separately on each device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are the rules for free draws and draw packs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Each local day includes 3 free draws, with optional +5 and +20 consumable draw packs through Apple StoreKit and no subscription. The first draw selects equally from 473 entries (1/473 each); later draws exclude the previously drawn card and select equally from the remaining 472 entries (1/472 each)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if my draws do not appear after purchase? Can I restore a purchase?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "All payments are processed by Apple. Purchased draws are consumable items, non-transferable, not synced through iCloud, and cannot be restored on another device. If a completed purchase does not appear, verify your network connection and relaunch the app; for billing or refunds, contact Apple directly."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why did I draw a duplicate card?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Results may repeat. The first draw selects with equal probability from 473 candidate entries; each later draw excludes only the immediately previous card and selects equally from the remaining 472 candidate entries."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is the daily reminder on by default? How does it work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The local daily reminder is off by default with a default time of 08:30. It uses local notifications only with a rolling 30-day queue and no remote push. The reminder switch and notification permission must be enabled separately on each device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "I'm not receiving reminders. What should I check?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Check whether notifications are allowed for RedQuote in system settings, whether the in-app daily reminder switch is on, whether Focus or Do Not Disturb is active, and whether the reminder time is set correctly."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which permissions does the app request? What is shake-to-draw used for?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The app uses only Notifications (optional, local daily reminder), Motion & Fitness (accelerometer data read only while the Draw screen is active for shake-to-draw, processed live and never stored), and Photos Add-Only (to save the 3:4 poster and four lock-screen wallpapers without reading your photo library)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I add the RedQuote widget?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The app includes a medium WidgetKit widget. Touch and hold your Home Screen, choose Edit or Add Widget, and select RedQuote's medium widget. Widget state is not synced through iCloud and must be added separately on each device."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I save the 3:4 share poster and lock-screen wallpapers? Does the app change my wallpaper automatically?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The app provides a 3:4 share poster and four QR-free lock-screen wallpapers saved via Photos Add-Only permission without reading your photo library. It never changes your wallpaper automatically; set it manually from Photos or system wallpaper settings."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens when I tap a source link?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Source links open in the system browser only when you tap them. The app has no embedded browser, does not upload logs, and does not load remote articles or third-party content."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I delete my data or close an account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The app has no RedQuote account and no server-side data for the developer to delete. Uninstall the app to remove local data, and turn off the app's iCloud switch in system iCloud settings or sign out of iCloud to stop syncing."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main-content">Skip to main content</a>
