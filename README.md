@@ -3,11 +3,11 @@
 Static, bilingual (Simplified Chinese + English) information site for the RedQuote (红宝书) iPhone, iPad and HarmonyOS app. It presents product facts, the privacy policy (version 2.1, effective 2026-12-19), and support FAQs.
 
 - Plain HTML and one CSS file; no build step.
-- No client-side JavaScript: language switching uses static links, navigation uses anchors, and dark mode follows `prefers-color-scheme`. Only declarative `<script type="application/ld+json">` structured data is used for search engines.
+- No third-party scripts or client-side framework: language switching uses static links, navigation uses anchors, and dark mode follows `prefers-color-scheme`. Indexable pages include declarative `<script type="application/ld+json">` structured data, and the two home pages include a minimal inline HarmonyOS User-Agent redirect (`?noredirect=1` disables it) to Huawei AppGallery.
 - No external fonts, images, scripts, analytics, CDNs, or third-party resources. The only contact address is vibesoft.dev@gmail.com.
 - Each indexable page declares an absolute canonical URL, `robots` / `keywords` / `author` metadata, Open Graph / Twitter summary metadata, declarative JSON-LD structured data (`SoftwareApplication`, `FAQPage`, `BreadcrumbList`), and absolute `hreflang` alternates on `https://redquote.github.io/`, accompanied by `robots.txt` and a bilingual `sitemap.xml`.
 - The iOS privacy policy and support FAQ truthfully describe the exact local data inventory, accurate draw probabilities (first draw 1/473; later draws exclude the previous card and use 1/472), optional native iCloud key-value sync (controlled by system settings), device-local permission/reminder/IAP boundaries, and the fact that the app currently has no separate in-app button to delete iCloud key-value snapshots.
-- App release status: **in preparation** (发布准备中). The site does not claim App Store availability.
+- App release status: **HarmonyOS is live on Huawei AppGallery** (`https://appgallery.huawei.com/app/detail?id=cn.rickytan.redquote`); **iOS / iPadOS is in preparation** (发布准备中). The site does not claim App Store availability.
 
 ## Files
 

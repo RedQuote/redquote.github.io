@@ -4,25 +4,40 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>红宝书 RedQuote · 把经典装进口袋 — 离线经典语录与每日一语</title>
-  <meta name="description" content="红宝书 RedQuote 是一款原生、离线优先的经典语录阅读应用，收录 473 条经典语录与诗词题词，支持每日一语、桌面小组件、摇一摇抽卡集册、遮词背诵、语录日历与 4 款锁屏壁纸，无广告无跟踪，即将登陆 iPhone、iPad 和鸿蒙设备。">
-  <meta name="keywords" content="红宝书,星火集,RedQuote,经典语录,每日一语,语录卡片,离线阅读,遮词背诵,摇一摇抽卡,语录日历,桌面小组件,服务卡片,锁屏壁纸,iOS,iPad,HarmonyOS,鸿蒙">
+  <meta name="description" content="红宝书 RedQuote 是一款原生、离线优先的经典语录阅读应用，收录 473 条经典语录与诗词题词，支持每日一语、桌面小组件、摇一摇抽卡集册、遮词背诵、语录日历与 4 款锁屏壁纸，无广告无跟踪。鸿蒙版已上架华为应用市场，iPhone 与 iPad 版本敬请期待。">
+  <meta name="keywords" content="红宝书,星火集,RedQuote,经典语录,每日一语,语录卡片,离线阅读,遮词背诵,摇一摇抽卡,语录日历,桌面小组件,服务卡片,锁屏壁纸,iOS,iPad,HarmonyOS,鸿蒙,华为应用市场">
   <meta name="author" content="VibeSoft">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#F8F1E3" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#15110E" media="(prefers-color-scheme: dark)">
+  <script data-role="harmonyos-redirect">
+    (function () {
+      var ua = navigator.userAgent || "";
+      var search = window.location.search || "";
+      if (/[?&](?:noredirect|web)=1(?:&|$)/i.test(search)) {
+        return;
+      }
+      if (/bot|crawler|spider|slurp|bingpreview|preview/i.test(ua)) {
+        return;
+      }
+      if (/OpenHarmony|HarmonyOS|ArkWeb/i.test(ua)) {
+        window.location.replace("https://appgallery.huawei.com/app/detail?id=cn.rickytan.redquote");
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="styles.css">
   <link rel="canonical" href="https://redquote.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="红宝书 RedQuote">
   <meta property="og:title" content="红宝书 RedQuote · 把经典装进口袋">
-  <meta property="og:description" content="原生、离线优先的经典语录阅读应用，收录 473 条经典语录与诗词题词，支持每日一语、桌面小组件、摇一摇抽卡与遮词背诵。红宝书即将登陆 iPhone、iPad 和鸿蒙设备。">
+  <meta property="og:description" content="原生、离线优先的经典语录阅读应用，收录 473 条经典语录与诗词题词，支持每日一语、桌面小组件、摇一摇抽卡与遮词背诵。鸿蒙版已上架华为应用市场，iPhone 与 iPad 版本敬请期待。">
   <meta property="og:url" content="https://redquote.github.io/">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="红宝书 RedQuote · 把经典装进口袋">
-  <meta name="twitter:description" content="原生、离线优先的经典语录阅读应用，收录 473 条经典语录与诗词题词，支持每日一语、桌面小组件、摇一摇抽卡与遮词背诵。即将登陆 iPhone、iPad 和鸿蒙设备。">
+  <meta name="twitter:description" content="原生、离线优先的经典语录阅读应用，收录 473 条经典语录与诗词题词，支持每日一语、桌面小组件、摇一摇抽卡与遮词背诵。鸿蒙版已上架华为应用市场，iPhone 与 iPad 版本敬请期待。">
   <link rel="alternate" hreflang="zh-Hans" href="https://redquote.github.io/">
   <link rel="alternate" hreflang="en" href="https://redquote.github.io/en/">
   <link rel="alternate" hreflang="x-default" href="https://redquote.github.io/">
@@ -58,6 +73,8 @@
         "operatingSystem": "iOS, iPadOS, HarmonyOS",
         "inLanguage": ["zh-Hans", "en"],
         "url": "https://redquote.github.io/",
+        "downloadUrl": "https://appgallery.huawei.com/app/detail?id=cn.rickytan.redquote",
+        "installUrl": "https://appgallery.huawei.com/app/detail?id=cn.rickytan.redquote",
         "description": "原生、离线优先的经典语录阅读应用，收录 473 则经典语录、诗词与题词，支持每日一语、桌面小组件、摇一摇抽卡集册、遮词背诵、语录日历、3:4 分享海报与 4 款锁屏壁纸，无广告、无跟踪。",
         "isAccessibleForFree": true,
         "offers": {
@@ -104,16 +121,16 @@
           <div><small>iPhone &amp; iPad</small>App Store</div>
           <strong>敬请期待</strong>
         </div>
-        <div class="store">
+        <a class="store" href="https://appgallery.huawei.com/app/detail?id=cn.rickytan.redquote" rel="noopener">
           <svg viewBox="0 0 32 32" aria-hidden="true">
             <g stroke="currentColor" stroke-width="3" fill="none">
               <circle cx="16" cy="13.5" r="10.5"/>
               <path d="M10 29H22"/>
             </g>
           </svg>
-          <div><small>HarmonyOS</small>鸿蒙版</div>
-          <strong>敬请期待</strong>
-        </div>
+          <div><small>HarmonyOS · 华为应用市场</small>鸿蒙版</div>
+          <strong>前往下载</strong>
+        </a>
       </div>
       <svg class="pages" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true">
 

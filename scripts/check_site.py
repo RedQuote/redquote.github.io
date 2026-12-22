@@ -68,8 +68,11 @@ ABSOLUTE_PATH_TO_REL = {
     "/en/support.html": "en/support.html",
 }
 
+HARMONYOS_STORE_URL = "https://appgallery.huawei.com/app/detail?id=cn.rickytan.redquote"
+
 ALLOWED_EXTERNAL = {
     "https://www.apple.com/legal/privacy",
+    "https://appgallery.huawei.com/app/detail",
 }
 
 PAIR_PAGES = {
@@ -359,6 +362,8 @@ def allowed_external(url: str) -> bool:
     if parsed.username or parsed.password or parsed.port:
         return False
     normalized = f"https://{parsed.netloc}{parsed.path.rstrip('/')}"
+    if normalized == "https://appgallery.huawei.com/app/detail":
+        return url == HARMONYOS_STORE_URL
     return normalized in ALLOWED_EXTERNAL
 
 def resolve_site_url(url: str) -> str | None:
@@ -521,13 +526,17 @@ def check_html_structure(docs: dict[str, Document]) -> list[str]:
                 errors.append(f"{rel}:{link['line']}: unexpected <link rel=\"{attrs.get('rel', '')}\">")
         if len(stylesheets) != 1:
             errors.append(f"{rel}: expected exactly one stylesheet link, found {len(stylesheets)}")
-        # Forbidden tags/assets (allow declarative JSON-LD <script type="application/ld+json"> only)
+        # Forbidden tags/assets (allow declarative JSON-LD everywhere, plus inline HarmonyOS redirect on home pages only)
         for el in doc.parser.elements:
             if el["tag"] == "script":
-                if el["attrs"] != {"type": "application/ld+json"}:
-                    errors.append(
-                        f"{rel}:{el['line']}: forbidden <script> tag (only pure declarative type=\"application/ld+json\" is allowed)"
-                    )
+                attrs = el["attrs"]
+                if attrs == {"type": "application/ld+json"}:
+                    continue
+                if rel in ("index.html", "en/index.html") and attrs == {"data-role": "harmonyos-redirect"}:
+                    continue
+                errors.append(
+                    f"{rel}:{el['line']}: forbidden <script> tag (only JSON-LD and home-page HarmonyOS redirect are allowed)"
+                )
                 continue
             if el["tag"] in BANNED_TAGS:
                 errors.append(f"{rel}:{el['line']}: forbidden tag <{el['tag']}> (site must stay script-free and asset-free)")
@@ -822,8 +831,20 @@ def check_home_facts(docs: dict[str, Document]) -> list[str]:
             continue
         doc = docs[rel]
         status = "Coming soon" if rel.startswith("en/") else "敬请期待"
-        if doc.text.count(status) != 2:
-            errors.append(f"{rel}: expected two pending downloads")
+        if doc.text.count(status) != 1:
+            errors.append(f"{rel}: expected one pending download (App Store)")
+        harmony_links = [
+            a for a in doc.elements("a") if a["attrs"].get("href") == HARMONYOS_STORE_URL
+        ]
+        if len(harmony_links) != 1:
+            errors.append(f"{rel}: expected one HarmonyOS AppGallery download link ({HARMONYOS_STORE_URL})")
+        redirect_scripts = [
+            el for el in doc.elements("script") if el["attrs"] == {"data-role": "harmonyos-redirect"}
+        ]
+        if len(redirect_scripts) != 1:
+            errors.append(f"{rel}: expected one inline HarmonyOS redirect script")
+        elif HARMONYOS_STORE_URL not in doc.raw or "OpenHarmony" not in doc.raw:
+            errors.append(f"{rel}: HarmonyOS redirect script must detect OpenHarmony/HarmonyOS and redirect to {HARMONYOS_STORE_URL}")
         for term in ("App Store", "HarmonyOS", "iPhone", "iPad"):
             if term not in doc.text:
                 errors.append(f"{rel}: missing {term}")
@@ -1837,7 +1858,7 @@ def check_placeholders_and_policy_claims() -> list[str]:
         (r"apps\.apple\.com|itunes\.apple\.com", "App Store URL"),
         (r"RedQuote-iOS", "private repository reference"),
         (r"/Users/", "local absolute path"),
-        (r"rickytan", "local username"),
+        (r"(?<!cn\.)rickytan(?!\.redquote)", "local username"),
         (r"\.env\b", "environment file reference"),
         (r"\bdebug\b", "debug-build reference"),
         (r"\bTestFlight\b", "TestFlight reference"),

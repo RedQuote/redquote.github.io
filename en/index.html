@@ -4,25 +4,40 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RedQuote — Chinese classics in your pocket | Offline Daily Quotes</title>
-  <meta name="description" content="Native, offline-first Chinese classic quotes reader with 473 entries, daily quote widgets, shake-to-draw cards, masked-word recitation, and zero ads. Coming soon to iPhone, iPad, and HarmonyOS.">
-  <meta name="keywords" content="RedQuote,Chinese classic quotes,daily quote app,offline quote reader,quote cards,masked-word recitation,shake to draw,quote calendar,iOS widget,HarmonyOS,iPhone,iPad,星火集,红宝书">
+  <meta name="description" content="Native, offline-first Chinese classic quotes reader with 473 entries, daily quote widgets, shake-to-draw cards, masked-word recitation, and zero ads. Available now on Huawei AppGallery for HarmonyOS; coming soon to iPhone and iPad.">
+  <meta name="keywords" content="RedQuote,Chinese classic quotes,daily quote app,offline quote reader,quote cards,masked-word recitation,shake to draw,quote calendar,iOS widget,HarmonyOS,Huawei AppGallery,iPhone,iPad,星火集,红宝书">
   <meta name="author" content="VibeSoft">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#F8F1E3" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#15110E" media="(prefers-color-scheme: dark)">
+  <script data-role="harmonyos-redirect">
+    (function () {
+      var ua = navigator.userAgent || "";
+      var search = window.location.search || "";
+      if (/[?&](?:noredirect|web)=1(?:&|$)/i.test(search)) {
+        return;
+      }
+      if (/bot|crawler|spider|slurp|bingpreview|preview/i.test(ua)) {
+        return;
+      }
+      if (/OpenHarmony|HarmonyOS|ArkWeb/i.test(ua)) {
+        window.location.replace("https://appgallery.huawei.com/app/detail?id=cn.rickytan.redquote");
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="../styles.css">
   <link rel="canonical" href="https://redquote.github.io/en/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="红宝书 RedQuote">
   <meta property="og:title" content="RedQuote — Chinese classics in your pocket">
-  <meta property="og:description" content="Native, offline-first Chinese classic quotes reader with 473 entries, daily quote widgets, shake-to-draw cards, and masked-word recitation. Coming soon to iPhone, iPad, and HarmonyOS.">
+  <meta property="og:description" content="Native, offline-first Chinese classic quotes reader with 473 entries, daily quote widgets, shake-to-draw cards, and masked-word recitation. Available now on Huawei AppGallery for HarmonyOS; coming soon to iPhone and iPad.">
   <meta property="og:url" content="https://redquote.github.io/en/">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="zh_CN">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="RedQuote — Chinese classics in your pocket">
-  <meta name="twitter:description" content="Native, offline-first Chinese classic quotes reader with 473 entries, daily quote widgets, shake-to-draw cards, and masked-word recitation. Coming soon to iPhone, iPad, and HarmonyOS.">
+  <meta name="twitter:description" content="Native, offline-first Chinese classic quotes reader with 473 entries, daily quote widgets, shake-to-draw cards, and masked-word recitation. Available now on Huawei AppGallery for HarmonyOS; coming soon to iPhone and iPad.">
   <link rel="alternate" hreflang="zh-Hans" href="https://redquote.github.io/">
   <link rel="alternate" hreflang="en" href="https://redquote.github.io/en/">
   <link rel="alternate" hreflang="x-default" href="https://redquote.github.io/">
@@ -58,6 +73,8 @@
         "operatingSystem": "iOS, iPadOS, HarmonyOS",
         "inLanguage": ["en", "zh-Hans"],
         "url": "https://redquote.github.io/en/",
+        "downloadUrl": "https://appgallery.huawei.com/app/detail?id=cn.rickytan.redquote",
+        "installUrl": "https://appgallery.huawei.com/app/detail?id=cn.rickytan.redquote",
         "description": "Native, offline-first Chinese classic quotes reader featuring 473 bundled entries, daily quote home screen widgets, shake-to-draw collectible cards, masked-word recitation, quote calendar, 3:4 share posters, and four lock-screen wallpapers with zero ads or tracking.",
         "isAccessibleForFree": true,
         "offers": {
@@ -104,7 +121,7 @@
           <div><small>iPhone &amp; iPad</small>App Store</div>
           <strong>Coming soon</strong>
         </div>
-        <div class="store">
+        <a class="store" href="https://appgallery.huawei.com/app/detail?id=cn.rickytan.redquote" rel="noopener">
           <svg viewBox="0 0 32 32" aria-hidden="true">
             <g stroke="currentColor" stroke-width="3" fill="none">
               <circle cx="16" cy="13.5" r="10.5"/>
@@ -112,8 +129,8 @@
             </g>
           </svg>
           <div><small>AppGallery</small>HarmonyOS</div>
-          <strong>Coming soon</strong>
-        </div>
+          <strong>Download</strong>
+        </a>
       </div>
       <svg class="pages" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true">
 

@@ -754,6 +754,24 @@ a[href^="mailto:"] { overflow-wrap: anywhere; }
   border-radius: 2rem;
   font-weight: 500;
 }
+a.store {
+  text-decoration: none;
+  color: var(--panel);
+  cursor: pointer;
+  transition: transform .16s ease, background-color .16s ease, color .16s ease;
+}
+a.store:hover {
+  background: var(--accent);
+  color: var(--button-ink);
+  transform: translateY(-2px);
+}
+a.store:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+a.store strong {
+  border-color: color-mix(in srgb, currentColor 65%, transparent);
+}
 .pages {
   position: absolute;
   bottom: 0;
