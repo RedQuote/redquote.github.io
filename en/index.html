@@ -11,6 +11,13 @@
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#F8F1E3" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#15110E" media="(prefers-color-scheme: dark)">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-N8NSTY38PQ"></script>
+  <script data-role="ga4">
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-N8NSTY38PQ', { transport_type: 'beacon' });
+  </script>
   <script data-role="harmonyos-redirect">
     (function () {
       var ua = navigator.userAgent || "";
@@ -22,7 +29,20 @@
         return;
       }
       if (/OpenHarmony|HarmonyOS|ArkWeb/i.test(ua)) {
-        window.location.replace("https://appgallery.huawei.com/app/detail?id=cn.rickytan.redquote");
+        var target = "https://appgallery.huawei.com/app/detail?id=cn.rickytan.redquote";
+        var done = false;
+        var go = function () {
+          if (done) return;
+          done = true;
+          window.location.replace(target);
+        };
+        if (typeof window.gtag === "function") {
+          window.gtag("event", "harmonyos_redirect", {
+            transport_type: "beacon",
+            event_callback: go
+          });
+        }
+        window.setTimeout(go, 350);
       }
     })();
   </script>

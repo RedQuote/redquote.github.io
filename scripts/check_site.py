@@ -69,6 +69,8 @@ ABSOLUTE_PATH_TO_REL = {
 }
 
 HARMONYOS_STORE_URL = "https://appgallery.huawei.com/app/detail?id=cn.rickytan.redquote"
+GA4_MEASUREMENT_ID = "G-N8NSTY38PQ"
+GA4_SCRIPT_URL = f"https://www.googletagmanager.com/gtag/js?id={GA4_MEASUREMENT_ID}"
 
 ALLOWED_EXTERNAL = {
     "https://www.apple.com/legal/privacy",
@@ -526,16 +528,20 @@ def check_html_structure(docs: dict[str, Document]) -> list[str]:
                 errors.append(f"{rel}:{link['line']}: unexpected <link rel=\"{attrs.get('rel', '')}\">")
         if len(stylesheets) != 1:
             errors.append(f"{rel}: expected exactly one stylesheet link, found {len(stylesheets)}")
-        # Forbidden tags/assets (allow declarative JSON-LD everywhere, plus inline HarmonyOS redirect on home pages only)
+        # Forbidden tags/assets (allow declarative JSON-LD, GA4 gtag.js, and inline HarmonyOS redirect on home pages)
         for el in doc.parser.elements:
             if el["tag"] == "script":
                 attrs = el["attrs"]
                 if attrs == {"type": "application/ld+json"}:
                     continue
+                if attrs == {"data-role": "ga4"}:
+                    continue
+                if "async" in attrs and attrs.get("src") == GA4_SCRIPT_URL and set(attrs.keys()) == {"async", "src"}:
+                    continue
                 if rel in ("index.html", "en/index.html") and attrs == {"data-role": "harmonyos-redirect"}:
                     continue
                 errors.append(
-                    f"{rel}:{el['line']}: forbidden <script> tag (only JSON-LD and home-page HarmonyOS redirect are allowed)"
+                    f"{rel}:{el['line']}: forbidden <script> tag (only JSON-LD, GA4 gtag, and home-page HarmonyOS redirect are allowed)"
                 )
                 continue
             if el["tag"] in BANNED_TAGS:
@@ -668,6 +674,9 @@ def check_links_and_assets(docs: dict[str, Document]) -> tuple[list[str], int, i
                 parsed = urlsplit(value)
                 external = parsed.scheme.lower() in ("http", "https") or value.startswith("//")
                 if external:
+                    if tag == "script" and attr == "src" and value == GA4_SCRIPT_URL:
+                        external_count += 1
+                        continue
                     if not (tag == "a" and attr == "href"):
                         errors.append(f"{where}: external resource in <{tag} {attr}=\"{value}\"> is not allowed")
                         continue
@@ -1831,6 +1840,17 @@ def check_seo(docs: dict[str, Document]) -> list[str]:
             for req_type in ("BreadcrumbList", "WebPage"):
                 if req_type not in graph_types:
                     errors.append(f"{rel}: JSON-LD missing {req_type}")
+    for rel, doc in docs.items():
+        has_loader = any(
+            el["tag"] == "script" and el["attrs"].get("src") == GA4_SCRIPT_URL
+            for el in doc.elements("script")
+        )
+        has_init = any(
+            el["tag"] == "script" and el["attrs"] == {"data-role": "ga4"}
+            for el in doc.elements("script")
+        )
+        if not has_loader or not has_init or GA4_MEASUREMENT_ID not in doc.raw:
+            errors.append(f"{rel}: missing Google Analytics ({GA4_MEASUREMENT_ID}) snippet")
     return errors
 
 
